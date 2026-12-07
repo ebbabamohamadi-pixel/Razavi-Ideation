@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسابقه بین‌المللی طراحی منظر گلزار شهدای میناب</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{--bg:#fafaf9;--bg2:#f5f5f4;--text:#1c1917;--text2:#57534e;--accent:#087F78;--accent2:#066962;--accent3:#b45309;--border:#e7e5e4;--danger:#dc2626;--success:#10b981;--warning:#f59e0b;--nav-bg:#F3F6F5;--ease:cubic-bezier(0.16,1,0.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;padding-right:240px}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5rem 0;scroll-margin-top:2rem}
+.section-alt{background:var(--bg2)}
+.section-title{font-size:2rem;font-weight:800;margin-bottom:2.5rem;color:var(--accent);text-align:center;position:relative;padding-bottom:1rem}
+.section-title::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;background:var(--accent);color:#fff;text-decoration:none;border-radius:.5rem;font-weight:600;transition:all .35s var(--ease);border:none;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{background:var(--accent2);transform:translateY(-3px);box-shadow:0 10px 25px -5px rgba(8,127,120,.4)}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+.btn-danger{background:var(--danger)}
+.btn-danger:hover{background:#b91c1c}
+.btn-sm{padding:.5rem 1rem;font-size:.875rem}
+
+/* Hero Slider */
+.hero-slider{position:relative;width:100%;height:100vh;min-height:600px;max-height:900px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s var(--ease);display:flex;align-items:center;justify-content:center}
+.slide.active{opacity:1;z-index:2}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,127,120,.85),rgba(28,25,23,.75),rgba(8,127,120,.65));z-index:1}
+.slide-bg{position:absolute;inset:-20px;background-size:cover;background-position:center;transform:scale(1);transition:transform 8s linear}
+.slide.active .slide-bg{transform:scale(1.15)}
+.slide-content{position:relative;z-index:3;text-align:center;color:#fff;max-width:900px;padding:2rem}
+.slide.active .slide-badge{animation:slideIn .8s var(--ease) .2s both}
+.slide.active h1{animation:slideIn 1s var(--ease) .4s both}
+.slide.active .slide-subtitle{animation:slideIn 1s var(--ease) .6s both}
+.slide.active .slide-buttons{animation:slideIn 1s var(--ease) .8s both}
+@keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.slide-badge{display:inline-block;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);padding:.5rem 1.75rem;border-radius:2rem;font-size:1rem;font-weight:600;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,.3)}
+.slide h1{font-size:3.25rem;margin-bottom:1.5rem;font-weight:900;line-height:1.3;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.slide-subtitle{font-size:1.25rem;margin-bottom:2.5rem;opacity:.95;line-height:1.9;max-width:750px;margin-left:auto;margin-right:auto}
+.slide-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:1rem 2.25rem;font-size:1.05rem;border-radius:.75rem;font-weight:700;transition:all .4s var(--ease);display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn-hero-primary{background:#fff;color:var(--accent);box-shadow:0 10px 25px -5px rgba(0,0,0,.3)}
+.btn-hero-primary:hover{background:var(--accent);color:#fff;transform:translateY(-4px) scale(1.03)}
+.btn-hero-outline{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-hero-outline:hover{background:#fff;color:var(--accent);transform:translateY(-4px) scale(1.03)}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3);color:#fff;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease)}
+.slider-arrow:hover{background:#fff;color:var(--accent);transform:translateY(-50%) scale(1.15)}
+.slider-arrow.prev{right:30px}
+.slider-arrow.next{left:30px}
+.slider-dots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:10;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:10px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.2)}
+.slider-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4);border:none;cursor:pointer;transition:all .5s var(--ease)}
+.slider-dot.active{background:#fff;width:40px;border-radius:6px}
+
+/* Stats Bar */
+.stats-bar{background:#fff;padding:2rem 0;box-shadow:0 4px 20px rgba(0,0,0,.05);position:relative;z-index:5}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.stat-card{text-align:center;padding:1rem;border-left:1px solid var(--border);transition:transform .4s var(--ease)}
+.stat-card:hover{transform:translateY(-5px)}
+.stat-card:last-child{border-left:none}
+.stat-value{font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:.25rem}
+.stat-label{font-size:.9rem;color:var(--text2)}
+
+/* Content Blocks */
+.text-block{background:#fff;padding:2.5rem;border-radius:1rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.05);margin-bottom:2rem;border-right:4px solid var(--accent);transition:all .4s var(--ease)}
+.text-block:hover{transform:translateY(-5px);box-shadow:0 20px 30px -10px rgba(0,0,0,.1)}
+.text-block h3{color:var(--accent);margin-bottom:1rem;font-size:1.5rem;font-weight:800}
+.text-block p{margin-bottom:1rem;color:var(--text2);text-align:justify}
+
+/* Timeline */
+.timeline{max-width:800px;margin:0 auto}
+.timeline-item{display:flex;margin-bottom:1.5rem;padding:1rem;background:#fff;border-radius:.75rem;box-shadow:0 2px 4px rgba(0,0,0,.03);transition:all .4s var(--ease)}
+.timeline-item:hover{transform:translateX(-8px);box-shadow:0 10px 20px -5px rgba(8,127,120,.15)}
+.timeline-date{min-width:180px;font-weight:800;color:var(--accent)}
+.timeline-desc{flex:1;font-weight:600}
+
+/* Prizes */
+.prizes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.prize-card{background:#fff;padding:2.5rem 1.5rem;border-radius:1rem;border-top:5px solid var(--accent3);box-shadow:0 10px 15px -3px rgba(0,0,0,.05);text-align:center;transition:all .4s var(--ease)}
+.prize-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 25px 40px -10px rgba(180,83,9,.25)}
+.prize-rank{font-size:1.25rem;font-weight:800;margin-bottom:1rem}
+.prize-amount{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.prize-special{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-top-color:var(--accent3)}
+.prize-special .prize-rank,.prize-special .prize-amount{color:#fff}
+
+/* Jury */
+.jury-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+.jury-card{background:#fff;padding:2rem;border-radius:1rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.05);transition:all .4s var(--ease)}
+.jury-card:hover{transform:translateY(-8px);box-shadow:0 20px 30px -10px rgba(0,0,0,.15)}
+.jury-name{font-size:1.25rem;font-weight:800;color:var(--accent);margin-bottom:.25rem}
+.jury-role{font-size:.9rem;color:var(--accent3);font-weight:700;margin-bottom:1rem;display:block}
+.jury-bio{font-size:.9rem;color:var(--text2);line-height:1.8}
+
+/* FAQ */
+.faq-container{max-width:900px;margin:0 auto}
+.faq-item{background:#fff;border-radius:.75rem;margin-bottom:1rem;border:1px solid var(--border);overflow:hidden;transition:all .4s var(--ease)}
+.faq-item:hover{box-shadow:0 10px 20px -5px rgba(0,0,0,.08);border-color:var(--accent)}
+.faq-question{padding:1.5rem;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.faq-question::after{content:"+";font-size:1.5rem;color:var(--accent);width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:rgba(8,127,120,.1);border-radius:50%;transition:transform .4s var(--ease)}
+.faq-item.active .faq-question::after{transform:rotate(135deg);background:var(--accent);color:#fff}
+.faq-answer{padding:0 1.5rem;max-height:0;overflow:hidden;transition:all .5s var(--ease);color:var(--text2)}
+.faq-item.active .faq-answer{padding:0 1.5rem 1.5rem;max-height:1000px}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-align:center;padding:5rem 0}
+.cta-section h2{font-size:2.25rem;margin-bottom:1.5rem;font-weight:800}
+.cta-section p{max-width:700px;margin:0 auto 2.5rem;font-size:1.1rem;opacity:.95;line-height:1.9}
+
+/* Footer */
+footer{background:var(--text);color:#fff;padding:4rem 0;text-align:center}
+.footer-org{font-size:1.5rem;font-weight:800;margin-bottom:1rem;color:#fcd34d}
+.footer-co{font-size:1rem;opacity:.8;line-height:1.8}
+.footer-copy{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;opacity:.6}
+
+/* Sidebar Nav */
+.side-nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:800}
+.side-nav-item{display:flex;align-items:center;justify-content:center;gap:10px;width:240px;height:58px;background:var(--nav-bg);color:var(--accent);border:1.5px solid rgba(8,127,120,.2);border-radius:50px;text-decoration:none;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .35s var(--ease);box-shadow:0 2px 8px rgba(8,127,120,.06);white-space:nowrap}
+.side-nav-item:hover{transform:scale(1.02);box-shadow:0 8px 20px rgba(8,127,120,.15);border-color:var(--accent)}
+.side-nav-item.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 20px rgba(8,127,120,.3)}
+.nav-indicator{width:10px;height:10px;border-radius:50%;background:var(--accent);flex-shrink:0;transition:all .35s var(--ease)}
+.side-nav-item.active .nav-indicator{background:#fff}
+
+/* Scroll Animations */
+.animate-on-scroll{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.animate-on-scroll.animated{opacity:1;transform:translateY(0)}
+
+/* ============================================
+   ADMIN PANEL STYLES
+   ============================================ */
+#adminPanel{display:none;position:fixed;inset:0;background:var(--bg);z-index:10000;overflow:hidden}
+#adminPanel.active{display:flex}
+
+/* Login Screen */
+.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent2));display:none;align-items:center;justify-content:center;z-index:10001}
+.login-screen.active{display:flex}
+.login-box{background:#fff;padding:3rem;border-radius:1.5rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);width:400px;max-width:90%}
+.login-box h2{color:var(--accent);margin-bottom:.5rem;font-size:1.75rem;text-align:center}
+.login-box p{text-align:center;color:var(--text2);margin-bottom:2rem}
+.login-box .form-group{margin-bottom:1.25rem}
+.login-box label{display:block;font-weight:600;margin-bottom:.5rem;color:var(--text)}
+.login-box input{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:.5rem;font-family:inherit;font-size:1rem;transition:all .3s var(--ease)}
+.login-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(8,127,120,.12)}
+.login-error{color:var(--danger);font-size:.875rem;margin-top:.5rem;display:none}
+.login-error.show{display:block}
+
+/* Admin Layout */
+.admin-sidebar{width:260px;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.admin-logo{padding:1.5rem;border-bottom:1px solid var(--border);text-align:center}
+.admin-logo h3{color:var(--accent);font-size:1.1rem;font-weight:800}
+.admin-logo small{color:var(--text2);font-size:.75rem}
+.admin-menu{flex:1;padding:1rem 0}
+.admin-menu-item{display:flex;align-items:center;gap:.75rem;padding:.85rem 1.5rem;color:var(--text);text-decoration:none;cursor:pointer;transition:all .25s var(--ease);font-weight:600;font-size:.9rem;border-right:3px solid transparent}
+.admin-menu-item:hover{background:var(--bg2);color:var(--accent)}
+.admin-menu-item.active{background:rgba(8,127,120,.08);color:var(--accent);border-right-color:var(--accent)}
+.admin-menu-item .icon{font-size:1.1rem;width:24px;text-align:center}
+.admin-footer{padding:1rem;border-top:1px solid var(--border)}
+.admin-user{display:flex;align-items:center;gap:.75rem;padding:.5rem;border-radius:.5rem;background:var(--bg2);margin-bottom:.5rem}
+.admin-avatar{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.admin-user-info{flex:1;font-size:.85rem}
+.admin-user-info strong{display:block;color:var(--text)}
+.admin-user-info small{color:var(--text2)}
+
+/* Admin Main */
+.admin-main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.admin-header{background:#fff;padding:1rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.03)}
+.admin-header h1{font-size:1.5rem;font-weight:800;color:var(--text)}
+.admin-header-actions{display:flex;gap:.75rem;align-items:center}
+.admin-content{flex:1;overflow-y:auto;padding:2rem;background:var(--bg)}
+
+/* Dashboard Cards */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:2rem}
+.dash-card{background:#fff;padding:1.5rem;border-radius:1rem;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:all .3s var(--ease);border-right:4px solid var(--accent)}
+.dash-card:hover{transform:translateY(-4px);box-shadow:0 10px 20px -5px rgba(0,0,0,.1)}
+.dash-card-icon{width:48px;height:48px;border-radius:.75rem;background:rgba(8,127,120,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.dash-card-value{font-size:2rem;font-weight:800;color:var(--text);margin-bottom:.25rem}
+.dash-card-label{color:var(--text2);font-size:.9rem}
+
+/* Admin Tables */
+.admin-card{background:#fff;border-radius:1rem;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:1.5rem;overflow:hidden}
+.admin-card-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.admin-card-header h3{font-size:1.15rem;font-weight:700;color:var(--text)}
+.admin-card-body{padding:1.5rem}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{background:var(--bg2);padding:.75rem 1rem;text-align:right;font-weight:700;font-size:.85rem;color:var(--text2);border-bottom:1px solid var(--border)}
+.admin-table td{padding:.85rem 1rem;border-bottom:1px solid var(--border);font-size:.9rem}
+.admin-table tr:hover{background:var(--bg2)}
+.status-badge{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:700}
+.status-active{background:rgba(16,185,129,.1);color:var(--success)}
+.status-inactive{background:rgba(220,38,38,.1);color:var(--danger)}
+.status-draft{background:rgba(245,158,11,.1);color:var(--warning)}
+.action-btns{display:flex;gap:.5rem}
+.icon-btn{width:32px;height:32px;border-radius:.5rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease);background:var(--bg2);color:var(--text)}
+.icon-btn:hover{background:var(--accent);color:#fff}
+.icon-btn.danger:hover{background:var(--danger)}
+
+/* Forms */
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-weight:600;margin-bottom:.5rem;color:var(--text);font-size:.9rem}
+.form-control{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:.5rem;font-family:inherit;font-size:.95rem;transition:all .3s var(--ease);background:#fff}
+.form-control:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(8,127,120,.12)}
+textarea.form-control{min-height:120px;resize:vertical;font-family:inherit}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-help{font-size:.8rem;color:var(--text2);margin-top:.35rem}
+
+/* Modal */
+.admin-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:10002;align-items:center;justify-content:center;padding:1rem}
+.admin-modal.active{display:flex}
+.admin-modal-content{background:#fff;border-radius:1rem;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn .4s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.admin-modal-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:10}
+.admin-modal-header h3{font-size:1.25rem;font-weight:700}
+.admin-modal-body{padding:1.5rem}
+.admin-modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.75rem;justify-content:flex-end;position:sticky;bottom:0;background:#fff}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;left:20px;z-index:10003;display:flex;flex-direction:column;gap:.5rem}
+.toast{background:#fff;padding:1rem 1.5rem;border-radius:.75rem;box-shadow:0 10px 25px -5px rgba(0,0,0,.15);display:flex;align-items:center;gap:.75rem;min-width:300px;animation:toastIn .4s var(--ease);border-right:4px solid var(--success)}
+.toast.error{border-right-color:var(--danger)}
+.toast.warning{border-right-color:var(--warning)}
+@keyframes toastIn{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
+
+/* Drag & Drop */
+.draggable{cursor:grab;transition:all .2s var(--ease)}
+.draggable:active{cursor:grabbing}
+.draggable.dragging{opacity:.5;transform:scale(.98)}
+.drag-handle{cursor:grab;color:var(--text2);padding:.25rem;display:inline-flex}
+.drag-handle:hover{color:var(--accent)}
+
+/* Media Library */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+.media-item{aspect-ratio:1;border-radius:.75rem;overflow:hidden;position:relative;cursor:pointer;border:2px solid transparent;transition:all .3s var(--ease);background:var(--bg2)}
+.media-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+.media-item.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(8,127,120,.2)}
+.media-item img{width:100%;height:100%;object-fit:cover}
+.media-item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:.75rem;color:#fff;font-size:.8rem}
+.media-item:hover .media-item-overlay{opacity:1}
+
+/* Tabs */
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem;gap:.5rem}
+.admin-tab{padding:.75rem 1.25rem;background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;color:var(--text2);border-bottom:2px solid transparent;transition:all .2s var(--ease)}
+.admin-tab:hover{color:var(--accent)}
+.admin-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Preview */
+.preview-frame{background:#fff;border:1px solid var(--border);border-radius:.75rem;overflow:hidden;margin-top:1rem}
+.preview-toolbar{background:var(--bg2);padding:.5rem 1rem;display:flex;gap:.5rem;align-items:center;border-bottom:1px solid var(--border)}
+.preview-device-btn{padding:.4rem .85rem;background:#fff;border:1px solid var(--border);border-radius:.5rem;cursor:pointer;font-family:inherit;font-size:.8rem;transition:all .2s}
+.preview-device-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.preview-content{padding:2rem;min-height:400px;transition:all .3s var(--ease)}
+.preview-content.mobile{max-width:375px;margin:0 auto;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.preview-content.tablet{max-width:768px;margin:0 auto}
+
+/* History */
+.history-item{padding:1rem;border-right:3px solid var(--accent);background:#fff;border-radius:.5rem;margin-bottom:.75rem;display:flex;gap:1rem;align-items:flex-start}
+.history-item .time{font-size:.8rem;color:var(--text2);min-width:120px}
+.history-item .action{flex:1;font-size:.9rem}
+.history-item .user{font-weight:600;color:var(--accent)}
+
+/* Settings */
+.settings-section{background:#fff;padding:1.5rem;border-radius:1rem;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.settings-section h4{margin-bottom:1rem;color:var(--accent);font-size:1.1rem;font-weight:700;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.color-picker-group{display:flex;align-items:center;gap:.75rem}
+.color-picker{width:50px;height:50px;border:2px solid var(--border);border-radius:.5rem;cursor:pointer;padding:0}
+
+/* Responsive */
+@media (max-width:1024px){
+body{padding-right:180px}
+.side-nav-item{width:180px;height:48px;font-size:.85rem}
+}
+@media (max-width:768px){
+body{padding-right:0;padding-top:70px}
+.side-nav{top:0;right:0;left:0;transform:none;height:70px;width:100%;flex-direction:row;background:#fff;border-bottom:1px solid var(--border);padding:0 1rem;gap:8px;overflow-x:auto;align-items:center}
+.side-nav-item{width:auto;min-width:fit-content;height:40px;padding:0 1.25rem;font-size:.85rem;flex-shrink:0}
+.hero-slider{height:85vh;min-height:500px}
+.slide h1{font-size:1.75rem}
+.slide-subtitle{font-size:.95rem}
+.btn-hero{padding:.75rem 1.5rem;font-size:.9rem;width:100%;justify-content:center}
+.slide-buttons{flex-direction:column;width:100%;max-width:300px;margin:0 auto}
+.slider-arrow{width:42px;height:42px}
+.section{padding:3rem 0}
+.admin-sidebar{width:60px}
+.admin-menu-item span:not(.icon){display:none}
+.admin-menu-item{padding:.85rem;justify-content:center}
+.admin-logo{padding:1rem}
+.admin-logo h3{font-size:.85rem}
+.admin-logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     PUBLIC SITE
+     ============================================ -->
+<div id="publicSite">
+
+<!-- Sidebar Navigation -->
+<nav class="side-nav" id="sideNav"></nav>
+
+<!-- Hero Slider -->
+<section class="hero-slider" id="hero">
+<div class="slides-container" id="slidesContainer"></div>
+<button class="slider-arrow prev" onclick="changeSlide(-1)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+<button class="slider-arrow next" onclick="changeSlide(1)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+<div class="container">
+<div class="stats-grid" id="statsGrid"></div>
+</div>
+</div>
+
+<!-- Dynamic Sections Container -->
+<div id="dynamicSections"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+<div class="container">
+<h2 class="animate-on-scroll" id="ctaTitle">دعوت به طراحی</h2>
+<p class="animate-on-scroll" id="ctaText">از معماران، معماران منظر، شهرسازان و عموم طراحان در سراسر جهان دعوت می‌شود تا منظر و فضایی یادمانی بیافرینند.</p>
+<button class="btn animate-on-scroll" onclick="openRegisterModal()" id="ctaBtn">ثبت‌نام کنید ←</button>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="footer-org" id="footerOrg">آستان قدس رضوی</div>
+<div class="footer-co" id="footerCo">برگزارکننده مسابقه با همکاری استانداری هرمزگان و شهرداری میناب</div>
+<div class="footer-copy" id="footerCopy">© ۱۴۰۵ - تمامی حقوق محفوظ است.</div>
+</div>
+</footer>
+
+</div>
+
+<!-- ============================================
+     LOGIN SCREEN
+     ============================================ -->
+<div class="login-screen" id="loginScreen">
+<div class="login-box">
+<h2>🔐 ورود به پنل مدیریت</h2>
+<p>برای دسترسی به پنل مدیریت، اطلاعات خود را وارد کنید</p>
+<form onsubmit="handleLogin(event)">
+<div class="form-group">
+<label>نام کاربری</label>
+<input type="text" id="loginUsername" placeholder="admin" required>
+</div>
+<div class="form-group">
+<label>رمز عبور</label>
+<input type="password" id="loginPassword" placeholder="••••••••" required>
+</div>
+<div class="login-error" id="loginError">نام کاربری یا رمز عبور اشتباه است</div>
+<button type="submit" class="btn" style="width:100%;justify-content:center;margin-top:1rem">ورود به پنل</button>
+</form>
+<p style="margin-top:1.5rem;font-size:.8rem;text-align:center;color:var(--text2)">
+نام کاربری: <strong>admin</strong> | رمز: <strong>admin123</strong>
+</p>
+</div>
+</div>
+
+<!-- ============================================
+     ADMIN PANEL
+     ============================================ -->
+<div id="adminPanel">
+<aside class="admin-sidebar">
+<div class="admin-logo">
+<h3>🏛️ پنل مدیریت</h3>
+<small>CMS گلزار شهدای میناب</small>
+</div>
+<nav class="admin-menu" id="adminMenu">
+<a class="admin-menu-item active" data-page="dashboard"><span class="icon">📊</span><span>داشبورد</span></a>
+<a class="admin-menu-item" data-page="sections"><span class="icon">📑</span><span>مدیریت سکشن‌ها</span></a>
+<a class="admin-menu-item" data-page="slider"><span class="icon">🎬</span><span>اسلایدشو</span></a>
+<a class="admin-menu-item" data-page="stats"><span class="icon">📈</span><span>آمار و ارقام</span></a>
+<a class="admin-menu-item" data-page="prizes"><span class="icon">🏆</span><span>جوایز</span></a>
+<a class="admin-menu-item" data-page="jury"><span class="icon">👥</span><span>هیئت داوران</span></a>
+<a class="admin-menu-item" data-page="faq"><span class="icon">❓</span><span>پرسش‌های متداول</span></a>
+<a class="admin-menu-item" data-page="menu"><span class="icon">🧭</span><span>منوی ناوبری</span></a>
+<a class="admin-menu-item" data-page="media"><span class="icon">🖼️</span><span>کتابخانه رسانه</span></a>
+<a class="admin-menu-item" data-page="history"><span class="icon">📜</span><span>تاریخچه تغییرات</span></a>
+<a class="admin-menu-item" data-page="settings"><span class="icon">⚙️</span><span>تنظیمات سایت</span></a>
+<a class="admin-menu-item" data-page="preview"><span class="icon">👁️</span><span>پیش‌نمایش سایت</span></a>
+</nav>
+<div class="admin-footer">
+<div class="admin-user">
+<div class="admin-avatar">م</div>
+<div class="admin-user-info">
+<strong>مدیر کل</strong>
+<small>admin</small>
+</div>
+</div>
+<button class="btn btn-sm btn-outline" style="width:100%;justify-content:center" onclick="viewSite()">🌐 مشاهده سایت</button>
+<button class="btn btn-sm btn-danger" style="width:100%;justify-content:center;margin-top:.5rem" onclick="logout()">🚪 خروج</button>
+</div>
+</aside>
+
+<main class="admin-main">
+<header class="admin-header">
+<h1 id="pageTitle">داشبورد</h1>
+<div class="admin-header-actions">
+<button class="btn btn-sm btn-outline" onclick="exportData()">📥 خروجی داده‌ها</button>
+<button class="btn btn-sm" onclick="saveAll()">💾 ذخیره همه</button>
+</div>
+</header>
+<div class="admin-content" id="adminContent"></div>
+</main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Admin Modal -->
+<div class="admin-modal" id="adminModal">
+<div class="admin-modal-content">
+<div class="admin-modal-header">
+<h3 id="modalTitle">عنوان</h3>
+<button class="icon-btn" onclick="closeModal()">✕</button>
+</div>
+<div class="admin-modal-body" id="modalBody"></div>
+<div class="admin-modal-footer" id="modalFooter"></div>
+</div>
+</div>
+
+<script>
+/* ============================================
+   DATABASE LAYER (localStorage)
+   ============================================ */
+const DB = {
+    get(key, def = null) {
+        try {
+            const v = localStorage.getItem('cms_' + key);
+            return v ? JSON.parse(v) : def;
+        } catch { return def; }
+    },
+    set(key, value) {
+        localStorage.setItem('cms_' + key, JSON.stringify(value));
+    },
+    remove(key) {
+        localStorage.removeItem('cms_' + key);
+    }
+};
+
+/* ============================================
+   DEFAULT DATA (Initial Seed)
+   ============================================ */
+function seedDefaultData() {
+    if (DB.get('initialized')) return;
+    
+    DB.set('settings', {
+        siteName: 'مسابقه بین‌المللی طراحی منظر گلزار شهدای میناب',
+        logo: '',
+        favicon: '',
+        tagline: 'میناب؛ علیه فراموشی',
+        phone: '',
+        email: 'contact@minabmemorial.ir',
+        address: '',
+        primaryColor: '#087F78',
+        secondaryColor: '#b45309',
+        font: 'Vazirmatn',
+        footerOrg: 'آستان قدس رضوی',
+        footerCo: 'برگزارکننده مسابقه با همکاری استانداری هرمزگان و شهرداری میناب',
+        footerCopy: '© ۱۴۰۵ - تمامی حقوق محفوظ است.',
+        ctaTitle: 'دعوت به طراحی',
+        ctaText: 'از معماران، معماران منظر، شهرسازان و عموم طراحان در سراسر جهان دعوت می‌شود تا منظر و فضایی یادمانی بیافرینند.',
+        ctaBtn: 'ثبت‌نام کنید ←'
+    });
+    
+    DB.set('slides', [
+        {id:1, badge:'آزاد برای طراحان، معماران و شهرسازان', title:'مسابقه بین‌المللی طراحی منظر<br>و فضای یادمانی گلزار شهدای میناب', subtitle:'میناب؛ علیه فراموشی. پاسداشت یاد شهدای بی‌گناه و تبدیل سوگ به ایستادگی در برابر خشونت.', image:'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&q=80&w=1920', buttons:[{text:'📄 دریافت راهنما', link:'#documents', type:'outline'},{text:'✍️ ثبت‌نام در مسابقه', link:'#register', type:'primary'}], active:true, order:1},
+        {id:2, badge:'معماری؛ فراتر از تسلی', title:'برای صلح، زندگی و یادبود', subtitle:'طراحی منظری یادمانی در ۸۰۰۰ مترمربع از آرامستان اصلی میناب.', image:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920', buttons:[{text:'🎯 مضمون مسابقه', link:'#theme', type:'outline'},{text:'✍️ ثبت‌نام کنید', link:'#register', type:'primary'}], active:true, order:2},
+        {id:3, badge:'۲۴.۵ میلیارد ریال مجموع جوایز', title:'فرصتی برای خلق اثری ماندگار', subtitle:'از معماران و طراحان سراسر جهان دعوت می‌شود در این رویداد بین‌المللی مشارکت کنند.', image:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1920', buttons:[{text:'🏆 مشاهده جوایز', link:'#prizes', type:'outline'},{text:'✍️ شروع کنید', link:'#register', type:'primary'}], active:true, order:3}
+    ]);
+    
+    DB.set('sections', [
+        {id:'why-minab', title:'میناب؛ چرا؟', type:'text-blocks', active:true, order:1, blocks:[
+            {title:'میناب؛ علیه فراموشی', text:'فاجعه در لحظه‌ای رخ می‌دهد؛ اما در همان لحظه تمام نمی‌شود. فاجعه در زندگی کسانی که با پیامدهای آن درگیر می‌شوند، ادامه می‌یابد...'},
+            {title:'نهم اسفند؛ فاجعه', text:'میناب، شهری در جنوب ایران، صبح روز نهم اسفندماه ۱۴۰۴ مثل هر روز دیگر، فرزندانش را به مدرسه فرستاد...'},
+            {title:'میناب؛ روایتِ دگرگونی مکان', text:'برخی مکان‌ها با آنچه در آنها ساخته شده است، تعریف می‌شوند؛ برخی دیگر با آنچه بر سر آنها گذشته است...'}
+        ]},
+        {id:'theme', title:'فصل اول: هدف و مضمون مسابقه', type:'content-list', active:true, order:2, heading:'معماری؛ فراتر از تسلی برای صلح و زندگی', items:[
+            {title:'یادبود', text:'پاسداشت حقیقتِ آنچه رخ داده و حفظ یاد شهدا.'},
+            {title:'تسلی', text:'فراهم آوردن فضایی برای حضور، سوگواری و درنگ.'},
+            {title:'همدلی', text:'تقویت پیوندهای انسانی و تبدیل رنج فردی به تجربه مشترک.'},
+            {title:'صلح و زندگی', text:'گشودن افقی رو به آینده و مسئولیت اخلاقی.'}
+        ]},
+        {id:'calendar', title:'تقویم مسابقه', type:'timeline', active:true, order:3, items:[
+            {date:'۲ شهریور ۱۴۰۵', desc:'انتشار فراخوان'},
+            {date:'۵ آبان ۱۴۰۵', desc:'مهلت ثبت‌نام در مسابقه'},
+            {date:'۲۶ آبان ۱۴۰۵', desc:'پایان مهلت ارسال آثار'},
+            {date:'۱۴ آذر ۱۴۰۵', desc:'اعلام نتایج داوری'}
+        ]}
+    ]);
+    
+    DB.set('stats', [
+        {id:1, value:'۲۴.۵', label:'مجموع جوایز (میلیارد ریال)', active:true, order:1},
+        {id:2, value:'رایگان', label:'هزینه ثبت‌نام', active:true, order:2},
+        {id:3, value:'۵ آبان', label:'مهلت ثبت‌نام', status:'به پایان رسید', active:true, order:3},
+        {id:4, value:'۲۶ آبان', label:'مهلت ارسال آثار', status:'به پایان رسید', active:true, order:4}
+    ]);
+    
+    DB.set('prizes', [
+        {id:1, rank:'رتبه نخست', amount:'۱۲ میلیارد ریال', active:true, order:1, special:false},
+        {id:2, rank:'رتبه دوم', amount:'۶ میلیارد ریال', active:true, order:2, special:false},
+        {id:3, rank:'رتبه سوم', amount:'۳ میلیارد ریال', active:true, order:3, special:false},
+        {id:4, rank:'رتبه چهارم', amount:'۲ میلیارد ریال', active:true, order:4, special:false},
+        {id:5, rank:'رتبه پنجم', amount:'۱.۵ میلیارد ریال', active:true, order:5, special:false},
+        {id:6, rank:'تقدیرنامه ویژه', amount:'۸ مورد', active:true, order:6, special:true}
+    ]);
+    
+    DB.set('jury', [
+        {id:1, name:'مهدی حجت', role:'معمار، پژوهشگر و استاد دانشگاه، ایران', bio:'سابقه ریاست سازمان میراث فرهنگی کشور.', active:true, order:1},
+        {id:2, name:'نادر تهرانی', role:'معمار، طراح و مدرس، ایرانی-آمریکایی', bio:'فارغ‌التحصیل Harvard و بنیان‌گذار دفتر NADAAA.', active:true, order:2},
+        {id:3, name:'سید محمد بهشتی شیرازی', role:'معمار، پژوهشگر و مدیر فرهنگی، ایران', bio:'عضو پیوسته فرهنگستان هنر.', active:true, order:3},
+        {id:4, name:'فرانسواز نِ تِپِه', role:'معمار، فرانسه', bio:'بنیان‌گذار دفتر Beckmann-N’Thépé.', active:true, order:4},
+        {id:5, name:'احمد نادعلیان', role:'هنرمند و پژوهشگر هنرهای محیطی، ایران', bio:'دارای دکترای فلسفه هنر.', active:true, order:5},
+        {id:6, name:'میشل روخکیند', role:'معمار، مکزیک', bio:'بنیان‌گذار دفتر Rojkind Arquitectos.', active:true, order:6}
+    ]);
+    
+    DB.set('faq', [
+        {id:1, question:'هدف از برگزاری مسابقه چیست؟', answer:'هدف مسابقه، ارائه طرحی برای سامان‌دهی و ارتقای کیفیت فضایی و منظر قسمتی از آرامستان اصلی میناب است.', active:true, order:1},
+        {id:2, question:'آیا هزینه‌ای برای ثبت‌نام دریافت می‌شود؟', answer:'خیر. ثبت‌نام و شرکت در مسابقه کاملاً رایگان است.', active:true, order:2},
+        {id:3, question:'آیا امکان تغییر در مزارها وجود دارد؟', answer:'تغییر و دخل و تصرف در موقعیت قبور مجاز نیست، اما تغییر راه‌ها و مسیرها بلامانع است.', active:true, order:3},
+        {id:4, question:'زبان آثار ارسالی چگونه باید باشد؟', answer:'تمامی مدارک باید به‌صورت دوزبانه فارسی/انگلیسی یا فقط به زبان انگلیسی ارائه شوند.', active:true, order:4}
+    ]);
+    
+    DB.set('menu', [
+        {id:'hero', label:'خانه', icon:'🏠', active:true, order:1},
+        {id:'why-minab', label:'چرا میناب؟', icon:'📖', active:true, order:2},
+        {id:'theme', label:'مضمون مسابقه', icon:'🎯', active:true, order:3},
+        {id:'calendar', label:'تقویم مسابقه', icon:'📅', active:true, order:4},
+        {id:'prizes', label:'جوایز', icon:'🏆', active:true, order:5},
+        {id:'jury', label:'هیئت داوران', icon:'👥', active:true, order:6},
+        {id:'faq', label:'پرسش‌های متداول', icon:'❓', active:true, order:7}
+    ]);
+    
+    DB.set('history', []);
+    DB.set('media', []);
+    DB.set('initialized', true);
+}
+
+seedDefaultData();
+
+/* ============================================
+   HISTORY LOGGER
+   ============================================ */
+function logHistory(action, details = '') {
+    const history = DB.get('history', []);
+    history.unshift({
+        id: Date.now(),
+        time: new Date().toLocaleString('fa-IR'),
+        user: 'مدیر کل',
+        action,
+        details
+    });
+    if (history.length > 100) history.pop();
+    DB.set('history', history);
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+function toast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    const icons = {success:'✅', error:'❌', warning:'⚠️'};
+    t.innerHTML = `<span style="font-size:1.25rem">${icons[type]||'✅'}</span><span>${message}</span>`;
+    container.appendChild(t);
+    setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateX(-100%)';
+        setTimeout(() => t.remove(), 400);
+    }, 3000);
+}
+
+/* ============================================
+   PUBLIC SITE RENDERER
+   ============================================ */
+function renderPublicSite() {
+    renderSlides();
+    renderStats();
+    renderSections();
+    renderMenu();
+    renderFooter();
+    setupScrollAnimations();
+    setupNavScrollSpy();
+}
+
+function renderSlides() {
+    const slides = DB.get('slides', []).filter(s => s.active).sort((a,b) => a.order - b.order);
+    const container = document.getElementById('slidesContainer');
+    const dots = document.getElementById('sliderDots');
+    container.innerHTML = slides.map((s, i) => `
+        <div class="slide ${i===0?'active':''}">
+            <div class="slide-bg" style="background-image:url('${s.image}')"></div>
+            <div class="slide-content">
+                <div class="slide-badge">${s.badge}</div>
+                <h1>${s.title}</h1>
+                <p class="slide-subtitle">${s.subtitle}</p>
+                <div class="slide-buttons">
+                    ${s.buttons.map(b => `<button class="btn-hero btn-hero-${b.type}" onclick="handleHeroBtn('${b.link}')">${b.text}</button>`).join('')}
+                </div>
+            </div>
+        </div>
+    `).join('');
+    dots.innerHTML = slides.map((_, i) => `<button class="slider-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></button>`).join('');
+    startSlider();
+}
+
+function handleHeroBtn(link) {
+    if (link === '#register') { openRegisterModal(); return; }
+    if (link.startsWith('#')) {
+        const el = document.getElementById(link.substring(1));
+        if (el) el.scrollIntoView({behavior:'smooth'});
+    }
+}
+
+let currentSlide = 0, slideTimer;
+function startSlider() {
+    clearInterval(slideTimer);
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    if (slides.length < 2) return;
+    slideTimer = setInterval(() => changeSlide(1), 6000);
+}
+function changeSlide(dir) {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + dir + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    startSlider();
+}
+function goToSlide(i) {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = i;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    startSlider();
+}
+
+function renderStats() {
+    const stats = DB.get('stats', []).filter(s => s.active).sort((a,b) => a.order - b.order);
+    document.getElementById('statsGrid').innerHTML = stats.map(s => `
+        <div class="stat-card">
+            <div class="stat-value">${s.value}</div>
+            <div class="stat-label">${s.label}</div>
+            ${s.status ? `<div style="font-size:.8rem;color:var(--danger);margin-top:.25rem;font-weight:600">${s.status}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+function renderSections() {
+    const sections = DB.get('sections', []).filter(s => s.active).sort((a,b) => a.order - b.order);
+    const container = document.getElementById('dynamicSections');
+    container.innerHTML = sections.map((s, idx) => {
+        const alt = idx % 2 === 1 ? 'section-alt' : '';
+        let content = '';
+        if (s.type === 'text-blocks') {
+            content = s.blocks.map(b => `
+                <div class="text-block animate-on-scroll">
+                    <h3>${b.title}</h3>
+                    <p>${b.text}</p>
+                </div>
+            `).join('');
+        } else if (s.type === 'content-list') {
+            content = `
+                <div class="text-block animate-on-scroll">
+                    <h3>${s.heading || ''}</h3>
+                    <ul style="list-style:none;margin-top:1rem">
+                        ${s.items.map(i => `<li style="padding-right:1.75rem;margin-bottom:1rem;position:relative;color:var(--text2)"><span style="position:absolute;right:0;color:var(--accent);font-weight:bold;font-size:1.5rem">•</span><strong>${i.title}:</strong> ${i.text}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        } else if (s.type === 'timeline') {
+            content = `<div class="timeline">${s.items.map(i => `
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-date">${i.date}</div>
+                    <div class="timeline-desc">${i.desc}</div>
+                </div>
+            `).join('')}</div>`;
+        } else if (s.type === 'prizes') {
+            const prizes = DB.get('prizes', []).filter(p => p.active).sort((a,b) => a.order - b.order);
+            content = `<div class="prizes-grid">${prizes.map(p => `
+                <div class="prize-card ${p.special?'prize-special':''} animate-on-scroll">
+                    <div class="prize-rank">${p.rank}</div>
+                    <div class="prize-amount">${p.amount}</div>
+                </div>
+            `).join('')}</div>`;
+        } else if (s.type === 'jury') {
+            const jury = DB.get('jury', []).filter(j => j.active).sort((a,b) => a.order - b.order);
+            content = `<div class="jury-grid">${jury.map(j => `
+                <div class="jury-card animate-on-scroll">
+                    <div class="jury-name">${j.name}</div>
+                    <span class="jury-role">${j.role}</span>
+                    <p class="jury-bio">${j.bio}</p>
+                </div>
+            `).join('')}</div>`;
+        } else if (s.type === 'faq') {
+            const faq = DB.get('faq', []).filter(f => f.active).sort((a,b) => a.order - b.order);
+            content = `<div class="faq-container">${faq.map(f => `
+                <div class="faq-item animate-on-scroll">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">${f.question}</div>
+                    <div class="faq-answer">${f.answer}</div>
+                </div>
+            `).join('')}</div>`;
+        }
+        return `<section id="${s.id}" class="section ${alt}"><div class="container"><h2 class="section-title animate-on-scroll">${s.title}</h2>${content}</div></section>`;
+    }).join('');
+}
+
+function renderMenu() {
+    const menu = DB.get('menu', []).filter(m => m.active).sort((a,b) => a.order - b.order);
+    document.getElementById('sideNav').innerHTML = menu.map((m, i) => `
+        <a href="#${m.id}" class="side-nav-item ${i===0?'active':''}" data-target="${m.id}">
+            <span class="nav-indicator"></span>
+            <span>${m.label}</span>
+        </a>
+    `).join('');
+    
+    document.querySelectorAll('.side-nav-item').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.getElementById(item.dataset.target);
+            if (target) target.scrollIntoView({behavior:'smooth'});
+        });
+    });
+}
+
+function renderFooter() {
+    const s = DB.get('settings', {});
+    document.getElementById('footerOrg').textContent = s.footerOrg || '';
+    document.getElementById('footerCo').textContent = s.footerCo || '';
+    document.getElementById('footerCopy').textContent = s.footerCopy || '';
+    document.getElementById('ctaTitle').textContent = s.ctaTitle || '';
+    document.getElementById('ctaText').textContent = s.ctaText || '';
+    document.getElementById('ctaBtn').textContent = s.ctaBtn || '';
+    document.title = s.siteName || document.title;
+}
+
+function setupScrollAnimations() {
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('animated');
+                obs.unobserve(e.target);
+            }
+        });
+    }, {threshold:0.15});
+    document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+}
+
+function setupNavScrollSpy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.side-nav-item');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navItems.forEach(n => n.classList.remove('active'));
+                const active = document.querySelector(`.side-nav-item[data-target="${e.target.id}"]`);
+                if (active) active.classList.add('active');
+            }
+        });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    sections.forEach(s => obs.observe(s));
+}
+
+function openRegisterModal() {
+    toast('فرم ثبت‌نام در نسخه نمایشی فعال نیست. از پنل مدیریت قابل تنظیم است.', 'warning');
+}
+
+/* ============================================
+   AUTHENTICATION
+   ============================================ */
+function handleLogin(e) {
+    e.preventDefault();
+    const u = document.getElementById('loginUsername').value;
+    const p = document.getElementById('loginPassword').value;
+    if (u === 'admin' && p === 'admin123') {
+        sessionStorage.setItem('cms_auth', 'true');
+        document.getElementById('loginScreen').classList.remove('active');
+        document.getElementById('adminPanel').classList.add('active');
+        document.getElementById('publicSite').style.display = 'none';
+        loadAdminPage('dashboard');
+        logHistory('ورود به پنل مدیریت');
+        toast('خوش آمدید!');
+    } else {
+        document.getElementById('loginError').classList.add('show');
+        setTimeout(() => document.getElementById('loginError').classList.remove('show'), 3000);
+    }
+}
+
+function logout() {
+    if (!confirm('آیا از خروج مطمئن هستید؟')) return;
+    sessionStorage.removeItem('cms_auth');
+    document.getElementById('adminPanel').classList.remove('active');
+    document.getElementById('publicSite').style.display = 'block';
+    location.hash = '';
+    renderPublicSite();
+    toast('با موفقیت خارج شدید');
+}
+
+function viewSite() {
+    document.getElementById('adminPanel').classList.remove('active');
+    document.getElementById('publicSite').style.display = 'block';
+    renderPublicSite();
+}
+
+/* ============================================
+   ADMIN ROUTER
+   ============================================ */
+document.getElementById('adminMenu').addEventListener('click', e => {
+    const item = e.target.closest('.admin-menu-item');
+    if (!item) return;
+    document.querySelectorAll('.admin-menu-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    loadAdminPage(item.dataset.page);
+});
+
+function loadAdminPage(page) {
+    const titles = {
+        dashboard:'داشبورد', sections:'مدیریت سکشن‌ها', slider:'مدیریت اسلایدشو',
+        stats:'مدیریت آمار', prizes:'مدیریت جوایز', jury:'مدیریت هیئت داوران',
+        faq:'مدیریت پرسش‌های متداول', menu:'مدیریت منوی ناوبری', media:'کتابخانه رسانه',
+        history:'تاریخچه تغییرات', settings:'تنظیمات سایت', preview:'پیش‌نمایش سایت'
+    };
+    document.getElementById('pageTitle').textContent = titles[page] || 'داشبورد';
+    const renderers = {
+        dashboard:renderDashboard, sections:renderSectionsAdmin, slider:renderSliderAdmin,
+        stats:renderStatsAdmin, prizes:renderPrizesAdmin, jury:renderJuryAdmin,
+        faq:renderFaqAdmin, menu:renderMenuAdmin, media:renderMediaAdmin,
+        history:renderHistory, settings:renderSettings, preview:renderPreview
+    };
+    (renderers[page] || renderDashboard)();
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+function renderDashboard() {
+    const stats = DB.get('stats', []).length;
+    const sections = DB.get('sections', []).length;
+    const slides = DB.get('slides', []).length;
+    const jury = DB.get('jury', []).length;
+    const prizes = DB.get('prizes', []).length;
+    const faq = DB.get('faq', []).length;
+    const history = DB.get('history', []).slice(0, 10);
+    
+    document.getElementById('adminContent').innerHTML = `
+        <div class="dashboard-grid">
+            <div class="dash-card"><div class="dash-card-icon">📑</div><div class="dash-card-value">${sections}</div><div class="dash-card-label">سکشن‌های فعال</div></div>
+            <div class="dash-card"><div class="dash-card-icon">🎬</div><div class="dash-card-value">${slides}</div><div class="dash-card-label">اسلایدها</div></div>
+            <div class="dash-card"><div class="dash-card-icon">🏆</div><div class="dash-card-value">${prizes}</div><div class="dash-card-label">جوایز</div></div>
+            <div class="dash-card"><div class="dash-card-icon">👥</div><div class="dash-card-value">${jury}</div><div class="dash-card-label">اعضای هیئت داوران</div></div>
+            <div class="dash-card"><div class="dash-card-icon">❓</div><div class="dash-card-value">${faq}</div><div class="dash-card-label">پرسش‌های متداول</div></div>
+            <div class="dash-card"><div class="dash-card-icon">📈</div><div class="dash-card-value">${stats}</div><div class="dash-card-label">آمار و ارقام</div></div>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-card-header"><h3>📜 آخرین فعالیت‌ها</h3></div>
+            <div class="admin-card-body">
+                ${history.length === 0 ? '<p style="text-align:center;color:var(--text2);padding:2rem">هنوز فعالیتی ثبت نشده است</p>' :
+                history.map(h => `
+                    <div class="history-item">
+                        <div class="time">${h.time}</div>
+                        <div class="action"><span class="user">${h.user}</span> — ${h.action} ${h.details ? `<small style="color:var(--text2)">(${h.details})</small>` : ''}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-card-header"><h3>⚡ دسترسی سریع</h3></div>
+            <div class="admin-card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+                <button class="btn" onclick="loadAdminPage('sections')">📑 مدیریت سکشن‌ها</button>
+                <button class="btn" onclick="loadAdminPage('slider')">🎬 مدیریت اسلایدشو</button>
+                <button class="btn" onclick="loadAdminPage('media')">🖼️ کتابخانه رسانه</button>
+                <button class="btn" onclick="loadAdminPage('settings')">⚙️ تنظیمات سایت</button>
+                <button class="btn" onclick="loadAdminPage('preview')">👁️ پیش‌نمایش سایت</button>
+                <button class="btn btn-outline" onclick="exportData()">📥 خروجی داده‌ها</button>
+            </div>
+        </div>
+    `;
+}
+
+/* ============================================
+   GENERIC CRUD RENDERER
+   ============================================ */
+function renderCrudPage(config) {
+    const items = DB.get(config.key, []).sort((a,b) => a.order - b.order);
+    document.getElementById('adminContent').innerHTML = `
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3>${config.icon} ${config.title}</h3>
+                <button class="btn btn-sm" onclick="${config.addFn}()">➕ افزودن جدید</button>
+            </div>
+            <div class="admin-card-body">
+                ${items.length === 0 ? '<p style="text-align:center;color:var(--text2);padding:2rem">موردی وجود ندارد</p>' : `
+                <table class="admin-table">
+                    <thead><tr>${config.columns.map(c => `<th>${c.label}</th>`).join('')}<th>وضعیت</th><th>عملیات</th></tr></thead>
+                    <tbody id="crudTableBody">
+                        ${items.map((item, idx) => `
+                            <tr class="draggable" data-id="${item.id}" data-order="${item.order}">
+                                <td><span class="drag-handle" title="برای تغییر ترتیب بکشید">⋮⋮</span></td>
+                                ${config.columns.map(c => `<td>${c.render ? c.render(item) : item[c.field] || ''}</td>`).join('')}
+                                <td><span class="status-badge ${item.active?'status-active':'status-inactive'}">${item.active?'فعال':'غیرفعال'}</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="icon-btn" onclick="${config.editFn}(${item.id})" title="ویرایش">✏️</button>
+                                        <button class="icon-btn" onclick="toggleItemActive('${config.key}',${item.id})" title="تغییر وضعیت">${item.active?'🔓':'🔒'}</button>
+                                        <button class="icon-btn" onclick="duplicateItem('${config.key}',${item.id})" title="تکثیر">📋</button>
+                                        <button class="icon-btn danger" onclick="deleteItem('${config.key}',${item.id},'${config.title}')" title="حذف">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                `}
+            </div>
+        </div>
+        <p style="color:var(--text2);font-size:.85rem;margin-top:1rem">💡 برای تغییر ترتیب نمایش، ردیف‌ها را با دستگیره (⋮⋮) بکشید و جابه‌جا کنید.</p>
+    `;
+    setupDragAndDrop(config.key);
+}
+
+function setupDragAndDrop(key) {
+    const tbody = document.getElementById('crudTableBody');
+    if (!tbody) return;
+    let dragItem = null;
+    tbody.querySelectorAll('tr').forEach(row => {
+        row.setAttribute('draggable', true);
+        row.addEventListener('dragstart', e => {
+            dragItem = row;
+            row.classList.add('dragging');
+        });
+        row.addEventListener('dragend', () => {
+            row.classList.remove('dragging');
+            dragItem = null;
+            // Save new order
+            const newOrder = Array.from(tbody.querySelectorAll('tr')).map((r, i) => ({
+                id: parseInt(r.dataset.id),
+                order: i + 1
+            }));
+            const items = DB.get(key, []);
+            newOrder.forEach(n => {
+                const item = items.find(it => it.id === n.id);
+                if (item) item.order = n.order;
+            });
+            DB.set(key, items);
+            renderPublicSite();
+            toast('ترتیب ذخیره شد');
+        });
+        row.addEventListener('dragover', e => {
+            e.preventDefault();
+            const afterElement = getDragAfterElement(tbody, e.clientY);
+            if (afterElement == null) tbody.appendChild(dragItem);
+            else tbody.insertBefore(dragItem, afterElement);
+        });
+    });
+}
+
+function getDragAfterElement(container, y) {
+    const elements = [...container.querySelectorAll('tr:not(.dragging)')];
+    return elements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) return {offset, element:child};
+        return closest;
+    }, {offset:Number.NEGATIVE_INFINITY}).element;
+}
+
+function toggleItemActive(key, id) {
+    const items = DB.get(key, []);
+    const item = items.find(i => i.id === id);
+    if (item) {
+        item.active = !item.active;
+        DB.set(key, items);
+        renderPublicSite();
+        loadAdminPage(getCurrentPage());
+        logHistory(`تغییر وضعیت آیتم`, `کلید: ${key}, شناسه: ${id}`);
+        toast('وضعیت تغییر کرد');
+    }
+}
+
+function duplicateItem(key, id) {
+    const items = DB.get(key, []);
+    const item = items.find(i => i.id === id);
+    if (item) {
+        const newItem = {...item, id: Date.now(), order: items.length + 1, active: false};
+        if (newItem.name) newItem.name += ' (کپی)';
+        if (newItem.rank) newItem.rank += ' (کپی)';
+        items.push(newItem);
+        DB.set(key, items);
+        renderPublicSite();
+        loadAdminPage(getCurrentPage());
+        logHistory('تکثیر آیتم', `کلید: ${key}`);
+        toast('آیتم تکثیر شد');
+    }
+}
+
+function deleteItem(key, id, title) {
+    if (!confirm(`آیا از حذف این آیتم از ${title} مطمئن هستید؟`)) return;
+    const items = DB.get(key, []).filter(i => i.id !== id);
+    DB.set(key, items);
+    renderPublicSite();
+    loadAdminPage(getCurrentPage());
+    logHistory(`حذف آیتم از ${title}`, `شناسه: ${id}`);
+    toast('آیتم حذف شد', 'warning');
+}
+
+function getCurrentPage() {
+    const active = document.querySelector('.admin-menu-item.active');
+    return active ? active.dataset.page : 'dashboard';
+}
+
+/* ============================================
+   MODAL SYSTEM
+   ============================================ */
+function openModal(title, body, footer) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = body;
+    document.getElementById('modalFooter').innerHTML = footer || `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveModal()">💾 ذخیره</button>`;
+    document.getElementById('adminModal').classList.add('active');
+}
+function closeModal() {
+    document.getElementById('adminModal').classList.remove('active');
+}
+
+/* ============================================
+   SECTIONS ADMIN
+   ============================================ */
+function renderSectionsAdmin() {
+    renderCrudPage({
+        key:'sections', title:'مدیریت سکشن‌ها', icon:'📑',
+        addFn:'addSection', editFn:'editSection',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'شناسه', render:i => `<code style="background:var(--bg2);padding:.2rem .5rem;border-radius:.25rem">${i.id}</code>`},
+            {label:'عنوان', render:i => `<strong>${i.title}</strong>`},
+            {label:'نوع', render:i => `<span class="status-badge status-draft">${i.type}</span>`}
+        ]
+    });
+}
+
+function addSection() {
+    openModal('افزودن سکشن جدید', `
+        <div class="form-group"><label>شناسه (ID) یکتا - انگلیسی</label><input type="text" class="form-control" id="secId" placeholder="مثلاً: gallery"></div>
+        <div class="form-group"><label>عنوان سکشن</label><input type="text" class="form-control" id="secTitle" placeholder="عنوان نمایشی"></div>
+        <div class="form-group"><label>نوع سکشن</label>
+            <select class="form-control" id="secType">
+                <option value="text-blocks">متن‌های چندگانه</option>
+                <option value="content-list">لیست محتوا</option>
+                <option value="timeline">جدول زمانی</option>
+                <option value="prizes">جوایز (از ماژول جوایز)</option>
+                <option value="jury">هیئت داوران (از ماژول داوران)</option>
+                <option value="faq">پرسش‌های متداول (از ماژول FAQ)</option>
+            </select>
+        </div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewSection()">💾 ذخیره</button>`);
+}
+
+function saveNewSection() {
+    const id = document.getElementById('secId').value.trim();
+    const title = document.getElementById('secTitle').value.trim();
+    const type = document.getElementById('secType').value;
+    if (!id || !title) { toast('لطفاً همه فیلدها را پر کنید', 'error'); return; }
+    const sections = DB.get('sections', []);
+    if (sections.find(s => s.id === id)) { toast('این شناسه قبلاً استفاده شده', 'error'); return; }
+    const newSec = {id, title, type, active:true, order:sections.length+1};
+    if (type === 'text-blocks') newSec.blocks = [{title:'عنوان جدید', text:'متن جدید'}];
+    else if (type === 'content-list') { newSec.heading = ''; newSec.items = [{title:'مورد جدید', text:'توضیحات'}]; }
+    else if (type === 'timeline') newSec.items = [{date:'تاریخ', desc:'توضیحات'}];
+    sections.push(newSec);
+    DB.set('sections', sections);
+    closeModal();
+    renderPublicSite();
+    renderSectionsAdmin();
+    logHistory('افزودن سکشن جدید', id);
+    toast('سکشن افزوده شد');
+}
+
+function editSection(id) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === id);
+    if (!sec) return;
+    
+    let contentEditor = '';
+    if (sec.type === 'text-blocks') {
+        contentEditor = `<h4 style="margin:1rem 0 .5rem">بلوک‌های متنی:</h4>` + 
+            sec.blocks.map((b, i) => `
+                <div style="background:var(--bg2);padding:1rem;border-radius:.5rem;margin-bottom:.75rem">
+                    <input type="text" class="form-control" placeholder="عنوان" value="${b.title}" onchange="updateSecBlock('${id}',${i},'title',this.value)" style="margin-bottom:.5rem">
+                    <textarea class="form-control" placeholder="متن" onchange="updateSecBlock('${id}',${i},'text',this.value)">${b.text}</textarea>
+                    <button class="btn btn-sm btn-danger" style="margin-top:.5rem" onclick="removeSecBlock('${id}',${i})">🗑️ حذف این بلوک</button>
+                </div>
+            `).join('') +
+            `<button class="btn btn-sm btn-outline" onclick="addSecBlock('${id}')">➕ افزودن بلوک</button>`;
+    } else if (sec.type === 'content-list') {
+        contentEditor = `
+            <div class="form-group"><label>عنوان اصلی</label><input type="text" class="form-control" value="${sec.heading||''}" onchange="updateSecField('${id}','heading',this.value)"></div>
+            <h4 style="margin:1rem 0 .5rem">آیتم‌ها:</h4>
+        ` + sec.items.map((it, i) => `
+            <div style="background:var(--bg2);padding:1rem;border-radius:.5rem;margin-bottom:.75rem">
+                <input type="text" class="form-control" placeholder="عنوان" value="${it.title}" onchange="updateSecItem('${id}',${i},'title',this.value)" style="margin-bottom:.5rem">
+                <textarea class="form-control" placeholder="توضیحات" onchange="updateSecItem('${id}',${i},'text',this.value)">${it.text}</textarea>
+                <button class="btn btn-sm btn-danger" style="margin-top:.5rem" onclick="removeSecItem('${id}',${i})">🗑️ حذف</button>
+            </div>
+        `).join('') + `<button class="btn btn-sm btn-outline" onclick="addSecItem('${id}')">➕ افزودن آیتم</button>`;
+    } else if (sec.type === 'timeline') {
+        contentEditor = `<h4 style="margin:1rem 0 .5rem">رویدادهای زمانی:</h4>` +
+            sec.items.map((it, i) => `
+                <div style="background:var(--bg2);padding:1rem;border-radius:.5rem;margin-bottom:.75rem">
+                    <input type="text" class="form-control" placeholder="تاریخ" value="${it.date}" onchange="updateSecItem('${id}',${i},'date',this.value)" style="margin-bottom:.5rem">
+                    <input type="text" class="form-control" placeholder="توضیحات" value="${it.desc}" onchange="updateSecItem('${id}',${i},'desc',this.value)">
+                    <button class="btn btn-sm btn-danger" style="margin-top:.5rem" onclick="removeSecItem('${id}',${i})">🗑️ حذف</button>
+                </div>
+            `).join('') + `<button class="btn btn-sm btn-outline" onclick="addSecItem('${id}')">➕ افزودن رویداد</button>`;
+    } else {
+        contentEditor = `<p style="color:var(--text2);padding:1rem;background:var(--bg2);border-radius:.5rem">💡 این سکشن از ماژول مربوطه (جوایز/داوران/FAQ) محتوا می‌گیرد. برای تغییر محتوا به ماژول مربوطه مراجعه کنید.</p>`;
+    }
+    
+    openModal(`ویرایش سکشن: ${sec.title}`, `
+        <div class="form-group"><label>عنوان سکشن</label><input type="text" class="form-control" id="editSecTitle" value="${sec.title}"></div>
+        ${contentEditor}
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveSectionEdit('${id}')">💾 ذخیره تغییرات</button>`);
+}
+
+function updateSecField(id, field, value) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === id);
+    if (sec) { sec[field] = value; DB.set('sections', sections); renderPublicSite(); }
+}
+function updateSecBlock(secId, idx, field, value) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec && sec.blocks[idx]) { sec.blocks[idx][field] = value; DB.set('sections', sections); renderPublicSite(); }
+}
+function updateSecItem(secId, idx, field, value) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec && sec.items[idx]) { sec.items[idx][field] = value; DB.set('sections', sections); renderPublicSite(); }
+}
+function addSecBlock(secId) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec) { sec.blocks.push({title:'عنوان جدید', text:'متن جدید'}); DB.set('sections', sections); editSection(secId); renderPublicSite(); }
+}
+function removeSecBlock(secId, idx) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec) { sec.blocks.splice(idx, 1); DB.set('sections', sections); editSection(secId); renderPublicSite(); }
+}
+function addSecItem(secId) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec) {
+        if (sec.type === 'timeline') sec.items.push({date:'تاریخ جدید', desc:'توضیحات'});
+        else sec.items.push({title:'مورد جدید', text:'توضیحات'});
+        DB.set('sections', sections); editSection(secId); renderPublicSite();
+    }
+}
+function removeSecItem(secId, idx) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === secId);
+    if (sec) { sec.items.splice(idx, 1); DB.set('sections', sections); editSection(secId); renderPublicSite(); }
+}
+function saveSectionEdit(id) {
+    const sections = DB.get('sections', []);
+    const sec = sections.find(s => s.id === id);
+    if (sec) {
+        sec.title = document.getElementById('editSecTitle').value;
+        DB.set('sections', sections);
+        logHistory('ویرایش سکشن', id);
+    }
+    closeModal();
+    renderPublicSite();
+    renderSectionsAdmin();
+    toast('تغییرات ذخیره شد');
+}
+
+/* ============================================
+   SLIDER ADMIN
+   ============================================ */
+function renderSliderAdmin() {
+    renderCrudPage({
+        key:'slides', title:'مدیریت اسلایدشو', icon:'🎬',
+        addFn:'addSlide', editFn:'editSlide',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'تصویر', render:i => `<img src="${i.image}" style="width:80px;height:50px;object-fit:cover;border-radius:.25rem">`},
+            {label:'عنوان', render:i => `<strong>${i.title.replace(/<br>/g,' ').substring(0,40)}...</strong>`},
+            {label:'تعداد دکمه', render:i => i.buttons.length}
+        ]
+    });
+}
+
+function addSlide() {
+    openModal('افزودن اسلاید جدید', `
+        <div class="form-group"><label>نشان (Badge)</label><input type="text" class="form-control" id="slBadge" placeholder="متن بالای عنوان"></div>
+        <div class="form-group"><label>عنوان اصلی (می‌توانید از &lt;br&gt; برای خط جدید استفاده کنید)</label><textarea class="form-control" id="slTitle" rows="2"></textarea></div>
+        <div class="form-group"><label>توضیحات</label><textarea class="form-control" id="slSubtitle" rows="2"></textarea></div>
+        <div class="form-group"><label>آدرس تصویر</label><input type="url" class="form-control" id="slImage" placeholder="https://..."></div>
+        <div class="form-group"><label>یا انتخاب از کتابخانه رسانه</label><button class="btn btn-sm btn-outline" onclick="pickMedia('slImage')">🖼️ انتخاب تصویر</button></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewSlide()">💾 ذخیره</button>`);
+}
+
+function saveNewSlide() {
+    const slides = DB.get('slides', []);
+    const newSlide = {
+        id: Date.now(),
+        badge: document.getElementById('slBadge').value,
+        title: document.getElementById('slTitle').value,
+        subtitle: document.getElementById('slSubtitle').value,
+        image: document.getElementById('slImage').value || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920',
+        buttons: [{text:'ثبت‌نام', link:'#register', type:'primary'}],
+        active: true,
+        order: slides.length + 1
+    };
+    slides.push(newSlide);
+    DB.set('slides', slides);
+    closeModal();
+    renderPublicSite();
+    renderSliderAdmin();
+    logHistory('افزودن اسلاید جدید');
+    toast('اسلاید افزوده شد');
+}
+
+function editSlide(id) {
+    const slides = DB.get('slides', []);
+    const sl = slides.find(s => s.id === id);
+    if (!sl) return;
+    openModal('ویرایش اسلاید', `
+        <div class="form-group"><label>نشان (Badge)</label><input type="text" class="form-control" id="edSlBadge" value="${sl.badge}"></div>
+        <div class="form-group"><label>عنوان</label><textarea class="form-control" id="edSlTitle" rows="2">${sl.title}</textarea></div>
+        <div class="form-group"><label>توضیحات</label><textarea class="form-control" id="edSlSubtitle" rows="2">${sl.subtitle}</textarea></div>
+        <div class="form-group"><label>آدرس تصویر</label><input type="url" class="form-control" id="edSlImage" value="${sl.image}"></div>
+        <div class="form-group"><label>انتخاب از کتابخانه</label><button class="btn btn-sm btn-outline" onclick="pickMedia('edSlImage')">🖼️ انتخاب تصویر</button></div>
+        <h4 style="margin:1.5rem 0 .5rem">دکمه‌ها:</h4>
+        <div id="slideButtonsEditor">
+            ${sl.buttons.map((b, i) => `
+                <div style="background:var(--bg2);padding:1rem;border-radius:.5rem;margin-bottom:.5rem;display:grid;grid-template-columns:1fr 1fr auto;gap:.5rem">
+                    <input type="text" placeholder="متن دکمه" value="${b.text}" onchange="updateSlideBtn(${id},${i},'text',this.value)">
+                    <input type="text" placeholder="لینک" value="${b.link}" onchange="updateSlideBtn(${id},${i},'link',this.value)">
+                    <button class="icon-btn danger" onclick="removeSlideBtn(${id},${i})">🗑️</button>
+                </div>
+            `).join('')}
+        </div>
+        <button class="btn btn-sm btn-outline" onclick="addSlideBtn(${id})">➕ افزودن دکمه</button>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveSlideEdit(${id})">💾 ذخیره</button>`);
+}
+
+function updateSlideBtn(id, idx, field, value) {
+    const slides = DB.get('slides', []);
+    const sl = slides.find(s => s.id === id);
+    if (sl) { sl.buttons[idx][field] = value; DB.set('slides', slides); renderPublicSite(); }
+}
+function removeSlideBtn(id, idx) {
+    const slides = DB.get('slides', []);
+    const sl = slides.find(s => s.id === id);
+    if (sl) { sl.buttons.splice(idx, 1); DB.set('slides', slides); editSlide(id); renderPublicSite(); }
+}
+function addSlideBtn(id) {
+    const slides = DB.get('slides', []);
+    const sl = slides.find(s => s.id === id);
+    if (sl) { sl.buttons.push({text:'دکمه جدید', link:'#', type:'outline'}); DB.set('slides', slides); editSlide(id); renderPublicSite(); }
+}
+function saveSlideEdit(id) {
+    const slides = DB.get('slides', []);
+    const sl = slides.find(s => s.id === id);
+    if (sl) {
+        sl.badge = document.getElementById('edSlBadge').value;
+        sl.title = document.getElementById('edSlTitle').value;
+        sl.subtitle = document.getElementById('edSlSubtitle').value;
+        sl.image = document.getElementById('edSlImage').value;
+        DB.set('slides', slides);
+        logHistory('ویرایش اسلاید', `شناسه: ${id}`);
+    }
+    closeModal();
+    renderPublicSite();
+    renderSliderAdmin();
+    toast('اسلاید ذخیره شد');
+}
+
+/* ============================================
+   STATS, PRIZES, JURY, FAQ, MENU ADMINS
+   ============================================ */
+function renderStatsAdmin() {
+    renderCrudPage({
+        key:'stats', title:'مدیریت آمار و ارقام', icon:'📈',
+        addFn:'addStat', editFn:'editStat',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'مقدار', render:i => `<strong style="color:var(--accent)">${i.value}</strong>`},
+            {label:'توضیح', render:i => i.label}
+        ]
+    });
+}
+function addStat() {
+    openModal('افزودن آمار جدید', `
+        <div class="form-group"><label>مقدار (مثلاً: ۲۴.۵)</label><input type="text" class="form-control" id="stValue"></div>
+        <div class="form-group"><label>توضیح</label><input type="text" class="form-control" id="stLabel"></div>
+        <div class="form-group"><label>وضعیت (اختیاری - مثل: به پایان رسید)</label><input type="text" class="form-control" id="stStatus"></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewStat()">💾 ذخیره</button>`);
+}
+function saveNewStat() {
+    const stats = DB.get('stats', []);
+    stats.push({
+        id: Date.now(),
+        value: document.getElementById('stValue').value,
+        label: document.getElementById('stLabel').value,
+        status: document.getElementById('stStatus').value,
+        active: true,
+        order: stats.length + 1
+    });
+    DB.set('stats', stats);
+    closeModal();
+    renderPublicSite();
+    renderStatsAdmin();
+    logHistory('افزودن آمار جدید');
+    toast('آمار افزوده شد');
+}
+function editStat(id) {
+    const stats = DB.get('stats', []);
+    const st = stats.find(s => s.id === id);
+    if (!st) return;
+    openModal('ویرایش آمار', `
+        <div class="form-group"><label>مقدار</label><input type="text" class="form-control" id="edStValue" value="${st.value}"></div>
+        <div class="form-group"><label>توضیح</label><input type="text" class="form-control" id="edStLabel" value="${st.label}"></div>
+        <div class="form-group"><label>وضعیت</label><input type="text" class="form-control" id="edStStatus" value="${st.status||''}"></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveStatEdit(${id})">💾 ذخیره</button>`);
+}
+function saveStatEdit(id) {
+    const stats = DB.get('stats', []);
+    const st = stats.find(s => s.id === id);
+    if (st) {
+        st.value = document.getElementById('edStValue').value;
+        st.label = document.getElementById('edStLabel').value;
+        st.status = document.getElementById('edStStatus').value;
+        DB.set('stats', stats);
+        logHistory('ویرایش آمار', `شناسه: ${id}`);
+    }
+    closeModal();
+    renderPublicSite();
+    renderStatsAdmin();
+    toast('آمار ذخیره شد');
+}
+
+function renderPrizesAdmin() {
+    renderCrudPage({
+        key:'prizes', title:'مدیریت جوایز', icon:'🏆',
+        addFn:'addPrize', editFn:'editPrize',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'رتبه', render:i => `<strong>${i.rank}</strong>${i.special?' ⭐':''}`},
+            {label:'مبلغ', render:i => `<span style="color:var(--accent);font-weight:700">${i.amount}</span>`}
+        ]
+    });
+}
+function addPrize() {
+    openModal('افزودن جایزه', `
+        <div class="form-group"><label>رتبه</label><input type="text" class="form-control" id="prRank" placeholder="مثلاً: رتبه نخست"></div>
+        <div class="form-group"><label>مبلغ / مقدار</label><input type="text" class="form-control" id="prAmount" placeholder="مثلاً: ۱۲ میلیارد ریال"></div>
+        <div class="form-group"><label><input type="checkbox" id="prSpecial"> جایزه ویژه (با پس‌زمینه رنگی)</label></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewPrize()">💾 ذخیره</button>`);
+}
+function saveNewPrize() {
+    const prizes = DB.get('prizes', []);
+    prizes.push({
+        id: Date.now(),
+        rank: document.getElementById('prRank').value,
+        amount: document.getElementById('prAmount').value,
+        special: document.getElementById('prSpecial').checked,
+        active: true,
+        order: prizes.length + 1
+    });
+    DB.set('prizes', prizes);
+    closeModal();
+    renderPublicSite();
+    renderPrizesAdmin();
+    logHistory('افزودن جایزه');
+    toast('جایزه افزوده شد');
+}
+function editPrize(id) {
+    const prizes = DB.get('prizes', []);
+    const pr = prizes.find(p => p.id === id);
+    if (!pr) return;
+    openModal('ویرایش جایزه', `
+        <div class="form-group"><label>رتبه</label><input type="text" class="form-control" id="edPrRank" value="${pr.rank}"></div>
+        <div class="form-group"><label>مبلغ</label><input type="text" class="form-control" id="edPrAmount" value="${pr.amount}"></div>
+        <div class="form-group"><label><input type="checkbox" id="edPrSpecial" ${pr.special?'checked':''}> جایزه ویژه</label></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="savePrizeEdit(${id})">💾 ذخیره</button>`);
+}
+function savePrizeEdit(id) {
+    const prizes = DB.get('prizes', []);
+    const pr = prizes.find(p => p.id === id);
+    if (pr) {
+        pr.rank = document.getElementById('edPrRank').value;
+        pr.amount = document.getElementById('edPrAmount').value;
+        pr.special = document.getElementById('edPrSpecial').checked;
+        DB.set('prizes', prizes);
+        logHistory('ویرایش جایزه', `شناسه: ${id}`);
+    }
+    closeModal();
+    renderPublicSite();
+    renderPrizesAdmin();
+    toast('جایزه ذخیره شد');
+}
+
+function renderJuryAdmin() {
+    renderCrudPage({
+        key:'jury', title:'مدیریت هیئت داوران', icon:'👥',
+        addFn:'addJury', editFn:'editJury',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'نام', render:i => `<strong>${i.name}</strong>`},
+            {label:'سمت', render:i => i.role}
+        ]
+    });
+}
+function addJury() {
+    openModal('افزودن داور', `
+        <div class="form-group"><label>نام کامل</label><input type="text" class="form-control" id="jrName"></div>
+        <div class="form-group"><label>سمت / تخصص</label><input type="text" class="form-control" id="jrRole"></div>
+        <div class="form-group"><label>بیوگرافی</label><textarea class="form-control" id="jrBio" rows="3"></textarea></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewJury()">💾 ذخیره</button>`);
+}
+function saveNewJury() {
+    const jury = DB.get('jury', []);
+    jury.push({
+        id: Date.now(),
+        name: document.getElementById('jrName').value,
+        role: document.getElementById('jrRole').value,
+        bio: document.getElementById('jrBio').value,
+        active: true,
+        order: jury.length + 1
+    });
+    DB.set('jury', jury);
+    closeModal();
+    renderPublicSite();
+    renderJuryAdmin();
+    logHistory('افزودن داور');
+    toast('داور افزوده شد');
+}
+function editJury(id) {
+    const jury = DB.get('jury', []);
+    const j = jury.find(x => x.id === id);
+    if (!j) return;
+    openModal('ویرایش داور', `
+        <div class="form-group"><label>نام</label><input type="text" class="form-control" id="edJrName" value="${j.name}"></div>
+        <div class="form-group"><label>سمت</label><input type="text" class="form-control" id="edJrRole" value="${j.role}"></div>
+        <div class="form-group"><label>بیوگرافی</label><textarea class="form-control" id="edJrBio" rows="3">${j.bio}</textarea></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveJuryEdit(${id})">💾 ذخیره</button>`);
+}
+function saveJuryEdit(id) {
+    const jury = DB.get('jury', []);
+    const j = jury.find(x => x.id === id);
+    if (j) {
+        j.name = document.getElementById('edJrName').value;
+        j.role = document.getElementById('edJrRole').value;
+        j.bio = document.getElementById('edJrBio').value;
+        DB.set('jury', jury);
+        logHistory('ویرایش داور', `شناسه: ${id}`);
+    }
+    closeModal();
+    renderPublicSite();
+    renderJuryAdmin();
+    toast('داور ذخیره شد');
+}
+
+function renderFaqAdmin() {
+    renderCrudPage({
+        key:'faq', title:'مدیریت پرسش‌های متداول', icon:'❓',
+        addFn:'addFaq', editFn:'editFaq',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'پرسش', render:i => `<strong>${i.question.substring(0,50)}${i.question.length>50?'...':''}</strong>`}
+        ]
+    });
+}
+function addFaq() {
+    openModal('افزودن پرسش', `
+        <div class="form-group"><label>پرسش</label><input type="text" class="form-control" id="fqQ"></div>
+        <div class="form-group"><label>پاسخ</label><textarea class="form-control" id="fqA" rows="4"></textarea></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewFaq()">💾 ذخیره</button>`);
+}
+function saveNewFaq() {
+    const faq = DB.get('faq', []);
+    faq.push({
+        id: Date.now(),
+        question: document.getElementById('fqQ').value,
+        answer: document.getElementById('fqA').value,
+        active: true,
+        order: faq.length + 1
+    });
+    DB.set('faq', faq);
+    closeModal();
+    renderPublicSite();
+    renderFaqAdmin();
+    logHistory('افزودن پرسش');
+    toast('پرسش افزوده شد');
+}
+function editFaq(id) {
+    const faq = DB.get('faq', []);
+    const f = faq.find(x => x.id === id);
+    if (!f) return;
+    openModal('ویرایش پرسش', `
+        <div class="form-group"><label>پرسش</label><input type="text" class="form-control" id="edFqQ" value="${f.question}"></div>
+        <div class="form-group"><label>پاسخ</label><textarea class="form-control" id="edFqA" rows="4">${f.answer}</textarea></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveFaqEdit(${id})">💾 ذخیره</button>`);
+}
+function saveFaqEdit(id) {
+    const faq = DB.get('faq', []);
+    const f = faq.find(x => x.id === id);
+    if (f) {
+        f.question = document.getElementById('edFqQ').value;
+        f.answer = document.getElementById('edFqA').value;
+        DB.set('faq', faq);
+        logHistory('ویرایش پرسش', `شناسه: ${id}`);
+    }
+    closeModal();
+    renderPublicSite();
+    renderFaqAdmin();
+    toast('پرسش ذخیره شد');
+}
+
+function renderMenuAdmin() {
+    renderCrudPage({
+        key:'menu', title:'مدیریت منوی ناوبری', icon:'🧭',
+        addFn:'addMenuItem', editFn:'editMenuItem',
+        columns:[
+            {label:'ترتیب', render:i => `<span class="drag-handle">⋮⋮</span> ${i.order}`},
+            {label:'آیکون', render:i => `<span style="font-size:1.5rem">${i.icon}</span>`},
+            {label:'عنوان', render:i => `<strong>${i.label}</strong>`},
+            {label:'شناسه مقصد', render:i => `<code style="background:var(--bg2);padding:.2rem .5rem;border-radius:.25rem">#${i.id}</code>`}
+        ]
+    });
+}
+function addMenuItem() {
+    openModal('افزودن آیتم منو', `
+        <div class="form-group"><label>عنوان</label><input type="text" class="form-control" id="mnLabel"></div>
+        <div class="form-group"><label>شناسه مقصد (ID سکشن)</label><input type="text" class="form-control" id="mnId" placeholder="مثلاً: gallery"></div>
+        <div class="form-group"><label>آیکون (ایموجی)</label><input type="text" class="form-control" id="mnIcon" value="📌" maxlength="2"></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveNewMenuItem()">💾 ذخیره</button>`);
+}
+function saveNewMenuItem() {
+    const menu = DB.get('menu', []);
+    menu.push({
+        id: document.getElementById('mnId').value,
+        label: document.getElementById('mnLabel').value,
+        icon: document.getElementById('mnIcon').value,
+        active: true,
+        order: menu.length + 1
+    });
+    DB.set('menu', menu);
+    closeModal();
+    renderPublicSite();
+    renderMenuAdmin();
+    logHistory('افزودن آیتم منو');
+    toast('آیتم منو افزوده شد');
+}
+function editMenuItem(id) {
+    const menu = DB.get('menu', []);
+    const m = menu.find(x => x.id === id);
+    if (!m) return;
+    openModal('ویرایش آیتم منو', `
+        <div class="form-group"><label>عنوان</label><input type="text" class="form-control" id="edMnLabel" value="${m.label}"></div>
+        <div class="form-group"><label>شناسه مقصد</label><input type="text" class="form-control" id="edMnId" value="${m.id}"></div>
+        <div class="form-group"><label>آیکون</label><input type="text" class="form-control" id="edMnIcon" value="${m.icon}" maxlength="2"></div>
+    `, `<button class="btn btn-outline" onclick="closeModal()">انصراف</button><button class="btn" onclick="saveMenuItemEdit('${id}')">💾 ذخیره</button>`);
+}
+function saveMenuItemEdit(oldId) {
+    const menu = DB.get('menu', []);
+    const m = menu.find(x => x.id === oldId);
+    if (m) {
+        const newId = document.getElementById('edMnId').value;
+        m.label = document.getElementById('edMnLabel').value;
+        m.icon = document.getElementById('edMnIcon').value;
+        if (newId !== oldId) { m.id = newId; }
+        DB.set('menu', menu);
+        logHistory('ویرایش آیتم منو', oldId);
+    }
+    closeModal();
+    renderPublicSite();
+    renderMenuAdmin();
+    toast('آیتم منو ذخیره شد');
+}
+
+/* ============================================
+   MEDIA LIBRARY (IndexedDB)
+   ============================================ */
+let mediaDB;
+function initMediaDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open('cms_media', 1);
+        req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('files')) {
+                db.createObjectStore('files', {keyPath:'id'});
+            }
+        };
+        req.onsuccess = e => { mediaDB = e.target.result; resolve(); };
+        req.onerror = e => reject(e);
+    });
+}
+
+function addMediaFile(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const tx = mediaDB.transaction('files', 'readwrite');
+            const store = tx.objectStore('files');
+            const item = {
+                id: Date.now() + '_' + file.name,
+                name: file.name,
+                type: file.type,
+                size: file.size,
+                data: e.target.result,
+                date: new Date().toISOString()
+            };
+            store.add(item);
+            tx.oncomplete = () => resolve(item);
+            tx.onerror = e => reject(e);
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function getAllMedia() {
+    return new Promise((resolve, reject) => {
+        const tx = mediaDB.transaction('files', 'readonly');
+        const store = tx.objectStore('files');
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = e => reject(e);
+    });
+}
+
+function deleteMediaFile(id) {
+    return new Promise((resolve, reject) => {
+        const tx = mediaDB.transaction('files', 'readwrite');
+        tx.objectStore('files').delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = e => reject(e);
+    });
+}
+
+let mediaPickerTarget = null;
+async function renderMediaAdmin() {
+    const files = await getAllMedia();
+    document.getElementById('adminContent').innerHTML = `
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3>🖼️ کتابخانه رسانه (${files.length} فایل)</h3>
+                <label class="btn btn-sm" style="cursor:pointer">
+                    ➕ بارگذاری فایل
+                    <input type="file" multiple accept="image/*,video/*,.pdf" style="display:none" onchange="handleMediaUpload(event)">
+                </label>
+            </div>
+            <div class="admin-card-body">
+                ${files.length === 0 ? '<p style="text-align:center;color:var(--text2);padding:3rem">هنوز فایلی بارگذاری نشده است</p>' : `
+                <div class="media-grid">
+                    ${files.map(f => `
+                        <div class="media-item" data-id="${f.id}">
+                            ${f.type.startsWith('image/') ? `<img src="${f.data}" alt="${f.name}">` : 
+                              f.type.startsWith('video/') ? `<video src="${f.data}" style="width:100%;height:100%;object-fit:cover"></video>` :
+                              `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem">📄</div>`}
+                            <div class="media-item-overlay">
+                                <div style="flex:1">
+                                    <div style="font-weight:700;margin-bottom:.25rem">${f.name}</div>
+                                    <div style="font-size:.7rem;opacity:.8">${(f.size/1024).toFixed(1)} KB</div>
+                                </div>
+                                <button class="icon-btn danger" onclick="handleDeleteMedia('${f.id}')" style="background:rgba(255,255,255,.2)">🗑️</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                `}
+            </div>
+        </div>
+        <p style="color:var(--text2);font-size:.85rem;margin-top:1rem">💡 فایل‌ها در مرورگر شما (IndexedDB) ذخیره می‌شوند. برای استفاده در سکشن‌ها، روی دکمه «انتخاب تصویر» در ویرایشگر کلیک کنید.</p>
+    `;
+    
+    // Click to select
+    document.querySelectorAll('.media-item').forEach(item => {
+        item.addEventListener('click', async e => {
+            if (e.target.closest('.icon-btn')) return;
+            if (mediaPickerTarget) {
+                const id = item.dataset.id;
+                const files = await getAllMedia();
+                const file = files.find(f => f.id === id);
+                if (file) {
+                    document.getElementById(mediaPickerTarget).value = file.data;
+                    toast('تصویر انتخاب شد');
+                    mediaPickerTarget = null;
+                    closeModal();
+                }
+            }
+        });
+    });
+}
+
+async function handleMediaUpload(e) {
+    const files = e.target.files;
+    for (const file of files) {
+        if (file.size > 10 * 1024 * 1024) {
+            toast(`فایل ${file.name} بزرگتر از 10MB است`, 'error');
+            continue;
+        }
+        try {
+            await addMediaFile(file);
+            logHistory('بارگذاری رسانه', file.name);
+        } catch (err) {
+            toast('خطا در بارگذاری: ' + file.name, 'error');
+        }
+    }
+    toast('فایل‌ها بارگذاری شدند');
+    renderMediaAdmin();
+}
+
+async function handleDeleteMedia(id) {
+    if (!confirm('آیا از حذف این فایل مطمئن هستید؟')) return;
+    await deleteMediaFile(id);
+    logHistory('حذف رسانه', id);
+    toast('فایل حذف شد', 'warning');
+    renderMediaAdmin();
+}
+
+function pickMedia(targetId) {
+    mediaPickerTarget = targetId;
+    renderMediaAdmin();
+    toast('روی تصویر مورد نظر کلیک کنید', 'warning');
+}
+
+/* ============================================
+   HISTORY
+   ============================================ */
+function renderHistory() {
+    const history = DB.get('history', []);
+    document.getElementById('adminContent').innerHTML = `
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3>📜 تاریخچه تغییرات (${history.length} مورد)</h3>
+                <button class="btn btn-sm btn-danger" onclick="clearHistory()">🗑️ پاک کردن تاریخچه</button>
+            </div>
+            <div class="admin-card-body">
+                ${history.length === 0 ? '<p style="text-align:center;color:var(--text2);padding:2rem">تاریخچه‌ای وجود ندارد</p>' :
+                history.map(h => `
+                    <div class="history-item">
+                        <div class="time">${h.time}</div>
+                        <div class="action"><span class="user">${h.user}</span> — ${h.action} ${h.details ? `<small style="color:var(--text2);display:block;margin-top:.25rem">${h.details}</small>` : ''}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function clearHistory() {
+    if (!confirm('آیا از پاک کردن تمام تاریخچه مطمئن هستید؟')) return;
+    DB.set('history', []);
+    renderHistory();
+    toast('تاریخچه پاک شد', 'warning');
+}
+
+/* ============================================
+   SETTINGS
+   ============================================ */
+function renderSettings() {
+    const s = DB.get('settings', {});
+    document.getElementById('adminContent').innerHTML = `
+        <div class="settings-section">
+            <h4>🌐 اطلاعات عمومی سایت</h4>
+            <div class="form-row">
+                <div class="form-group"><label>نام سایت</label><input type="text" class="form-control" id="stSiteName" value="${s.siteName||''}"></div>
+                <div class="form-group"><label>شعار سایت</label><input type="text" class="form-control" id="stTagline" value="${s.tagline||''}"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>ایمیل</label><input type="email" class="form-control" id="stEmail" value="${s.email||''}"></div>
+                <div class="form-group"><label>شماره تماس</label><input type="tel" class="form-control" id="stPhone" value="${s.phone||''}"></div>
+            </div>
+            <div class="form-group"><label>آدرس</label><input type="text" class="form-control" id="stAddress" value="${s.address||''}"></div>
+        </div>
+        
+        <div class="settings-section">
+            <h4>🎨 رنگ‌بندی و ظاهر</h4>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>رنگ اصلی</label>
+                    <div class="color-picker-group">
+                        <input type="color" class="color-picker" id="stPrimaryColor" value="${s.primaryColor||'#087F78'}">
+                        <input type="text" class="form-control" id="stPrimaryColorText" value="${s.primaryColor||'#087F78'}" style="flex:1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>رنگ فرعی</label>
+                    <div class="color-picker-group">
+                        <input type="color" class="color-picker" id="stSecondaryColor" value="${s.secondaryColor||'#b45309'}">
+                        <input type="text" class="form-control" id="stSecondaryColorText" value="${s.secondaryColor||'#b45309'}" style="flex:1">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h4>📝 بخش CTA (فراخوان اقدام)</h4>
+            <div class="form-group"><label>عنوان</label><input type="text" class="form-control" id="stCtaTitle" value="${s.ctaTitle||''}"></div>
+            <div class="form-group"><label>متن</label><textarea class="form-control" id="stCtaText" rows="3">${s.ctaText||''}</textarea></div>
+            <div class="form-group"><label>متن دکمه</label><input type="text" class="form-control" id="stCtaBtn" value="${s.ctaBtn||''}"></div>
+        </div>
+        
+        <div class="settings-section">
+            <h4>🦶 فوتر</h4>
+            <div class="form-group"><label>نام سازمان</label><input type="text" class="form-control" id="stFooterOrg" value="${s.footerOrg||''}"></div>
+            <div class="form-group"><label>متن همکاری</label><input type="text" class="form-control" id="stFooterCo" value="${s.footerCo||''}"></div>
+            <div class="form-group"><label>متن کپی‌رایت</label><input type="text" class="form-control" id="stFooterCopy" value="${s.footerCopy||''}"></div>
+        </div>
+        
+        <div style="display:flex;gap:.75rem">
+            <button class="btn" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+            <button class="btn btn-outline" onclick="resetSettings()">🔄 بازگردانی به پیش‌فرض</button>
+        </div>
+    `;
+    
+    // Sync color pickers
+    document.getElementById('stPrimaryColor').addEventListener('input', e => document.getElementById('stPrimaryColorText').value = e.target.value);
+    document.getElementById('stSecondaryColor').addEventListener('input', e => document.getElementById('stSecondaryColorText').value = e.target.value);
+    document.getElementById('stPrimaryColorText').addEventListener('input', e => document.getElementById('stPrimaryColor').value = e.target.value);
+    document.getElementById('stSecondaryColorText').addEventListener('input', e => document.getElementById('stSecondaryColor').value = e.target.value);
+}
+
+function saveSettings() {
+    const s = {
+        siteName: document.getElementById('stSiteName').value,
+        tagline: document.getElementById('stTagline').value,
+        email: document.getElementById('stEmail').value,
+        phone: document.getElementById('stPhone').value,
+        address: document.getElementById('stAddress').value,
+        primaryColor: document.getElementById('stPrimaryColor').value,
+        secondaryColor: document.getElementById('stSecondaryColor').value,
+        ctaTitle: document.getElementById('stCtaTitle').value,
+        ctaText: document.getElementById('stCtaText').value,
+        ctaBtn: document.getElementById('stCtaBtn').value,
+        footerOrg: document.getElementById('stFooterOrg').value,
+        footerCo: document.getElementById('stFooterCo').value,
+        footerCopy: document.getElementById('stFooterCopy').value
+    };
+    DB.set('settings', s);
+    
+    // Apply colors
+    document.documentElement.style.setProperty('--accent', s.primaryColor);
+    document.documentElement.style.setProperty('--accent2', s.primaryColor);
+    document.documentElement.style.setProperty('--accent3', s.secondaryColor);
+    
+    renderPublicSite();
+    logHistory('بروزرسانی تنظیمات سایت');
+    toast('تنظیمات ذخیره شد');
+}
+
+function resetSettings() {
+    if (!confirm('آیا از بازنشانی تنظیمات به حالت پیش‌فرض مطمئن هستید؟')) return;
+    DB.remove('settings');
+    seedDefaultData();
+    renderSettings();
+    renderPublicSite();
+    toast('تنظیمات بازنشانی شد', 'warning');
+}
+
+/* ============================================
+   PREVIEW
+   ============================================ */
+function renderPreview() {
+    document.getElementById('adminContent').innerHTML = `
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3>👁️ پیش‌نمایش سایت</h3>
+                <div style="display:flex;gap:.5rem">
+                    <button class="preview-device-btn active" onclick="setPreviewDevice(this,'desktop')">🖥️ دسکتاپ</button>
+                    <button class="preview-device-btn" onclick="setPreviewDevice(this,'tablet')">📱 تبلت</button>
+                    <button class="preview-device-btn" onclick="setPreviewDevice(this,'mobile')">📱 موبایل</button>
+                </div>
+            </div>
+            <div class="admin-card-body" style="padding:0">
+                <div class="preview-frame">
+                    <div class="preview-toolbar" style="background:var(--bg2);padding:.5rem 1rem;display:flex;gap:.5rem;align-items:center">
+                        <div style="display:flex;gap:.25rem">
+                            <span style="width:12px;height:12px;border-radius:50%;background:#ff5f57"></span>
+                            <span style="width:12px;height:12px;border-radius:50%;background:#febc2e"></span>
+                            <span style="width:12px;height:12px;border-radius:50%;background:#28c840"></span>
+                        </div>
+                        <div style="flex:1;text-align:center;font-size:.85rem;color:var(--text2)">minabmemorial.ir</div>
+                    </div>
+                    <div id="previewContent" class="preview-content" style="padding:2rem;min-height:500px;background:#fff">
+                        <p style="text-align:center;color:var(--text2)">در حال بارگذاری پیش‌نمایش...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p style="color:var(--text2);font-size:.85rem;margin-top:1rem">💡 این پیش‌نمایش دقیقاً مشابه چیزی است که کاربران در سایت می‌بینند. برای مشاهده کامل، از دکمه «مشاهده سایت» در پایین منوی کناری استفاده کنید.</p>
+    `;
+    updatePreview();
+}
+
+function setPreviewDevice(btn, device) {
+    document.querySelectorAll('.preview-device-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const content = document.getElementById('previewContent');
+    content.className = 'preview-content ' + (device !== 'desktop' ? device : '');
+}
+
+function updatePreview() {
+    const slides = DB.get('slides', []).filter(s => s.active).sort((a,b) => a.order - b.order);
+    const sections = DB.get('sections', []).filter(s => s.active).sort((a,b) => a.order - b.order);
+    const s = DB.get('settings', {});
+    
+    let html = '';
+    if (slides[0]) {
+        html += `<div style="background:linear-gradient(135deg,rgba(8,127,120,.85),rgba(28,25,23,.75)),url('${slides[0].image}') center/cover;color:#fff;padding:4rem 2rem;text-align:center;border-radius:.5rem;margin-bottom:2rem">
+            <div style="display:inline-block;background:rgba(255,255,255,.15);padding:.5rem 1.5rem;border-radius:2rem;font-size:.9rem;margin-bottom:1rem">${slides[0].badge}</div>
+            <h1 style="font-size:1.75rem;margin-bottom:1rem">${slides[0].title}</h1>
+            <p style="opacity:.9;margin-bottom:1.5rem">${slides[0].subtitle}</p>
+            <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+                ${slides[0].buttons.map(b => `<span style="padding:.5rem 1rem;border-radius:.5rem;background:${b.type==='primary'?'#fff':'rgba(255,255,255,.1)'};color:${b.type==='primary'?'var(--accent)':'#fff'};font-weight:600;font-size:.85rem">${b.text}</span>`).join('')}
+            </div>
+        </div>`;
+    }
+    
+    sections.forEach(sec => {
+        html += `<div style="margin-bottom:2rem;padding:1.5rem;background:var(--bg2);border-radius:.5rem">
+            <h2 style="color:var(--accent);margin-bottom:1rem;text-align:center">${sec.title}</h2>`;
+        if (sec.type === 'text-blocks' && sec.blocks) {
+            sec.blocks.forEach(b => {
+                html += `<div style="background:#fff;padding:1rem;border-radius:.5rem;margin-bottom:.75rem;border-right:3px solid var(--accent)"><h3 style="color:var(--accent);font-size:1rem;margin-bottom:.5rem">${b.title}</h3><p style="font-size:.85rem;color:var(--text2)">${b.text}</p></div>`;
+            });
+        } else if (sec.type === 'timeline' && sec.items) {
+            sec.items.forEach(i => {
+                html += `<div style="background:#fff;padding:.75rem;border-radius:.5rem;margin-bottom:.5rem;display:flex;gap:1rem"><strong style="color:var(--accent);min-width:120px;font-size:.85rem">${i.date}</strong><span style="font-size:.85rem">${i.desc}</span></div>`;
+            });
+        }
+        html += `</div>`;
+    });
+    
+    html += `<div style="background:var(--accent);color:#fff;padding:2rem;text-align:center;border-radius:.5rem"><h3 style="margin-bottom:.5rem">${s.ctaTitle||''}</h3><p style="opacity:.9;margin-bottom:1rem;font-size:.9rem">${s.ctaText||''}</p><span style="background:#fff;color:var(--accent);padding:.5rem 1.5rem;border-radius:.5rem;font-weight:700;font-size:.85rem">${s.ctaBtn||''}</span></div>`;
+    
+    document.getElementById('previewContent').innerHTML = html;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+function saveAll() {
+    logHistory('ذخیره دستی تمام تغییرات');
+    toast('تمام تغییرات ذخیره شد');
+}
+
+function exportData() {
+    const data = {
+        settings: DB.get('settings'),
+        slides: DB.get('slides'),
+        sections: DB.get('sections'),
+        stats: DB.get('stats'),
+        prizes: DB.get('prizes'),
+        jury: DB.get('jury'),
+        faq: DB.get('faq'),
+        menu: DB.get('menu'),
+        history: DB.get('history'),
+        exportDate: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cms-backup-${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    logHistory('خروجی از داده‌ها');
+    toast('فایل پشتیبان دانلود شد');
+}
+
+/* ============================================
+   INITIALIZATION
+   ============================================ */
+window.addEventListener('DOMContentLoaded', async () => {
+    await initMediaDB();
+    
+    // Apply saved colors
+    const s = DB.get('settings', {});
+    if (s.primaryColor) document.documentElement.style.setProperty('--accent', s.primaryColor);
+    if (s.secondaryColor) document.documentElement.style.setProperty('--accent3', s.secondaryColor);
+    
+    // Check hash for admin
+    if (location.hash === '#admin') {
+        if (sessionStorage.getItem('cms_auth') === 'true') {
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('publicSite').style.display = 'none';
+            loadAdminPage('dashboard');
+        } else {
+            document.getElementById('loginScreen').classList.add('active');
+        }
+    } else {
+        renderPublicSite();
+    }
+});
+
+// Hash change listener
+window.addEventListener('hashchange', () => {
+    if (location.hash === '#admin') {
+        if (sessionStorage.getItem('cms_auth') === 'true') {
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('publicSite').style.display = 'none';
+            loadAdminPage('dashboard');
+        } else {
+            document.getElementById('loginScreen').classList.add('active');
+        }
+    } else {
+        document.getElementById('adminPanel').classList.remove('active');
+        document.getElementById('loginScreen').classList.remove('active');
+        document.getElementById('publicSite').style.display = 'block';
+        renderPublicSite();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# ===== Minab Memorial CMS Backend =====
+# Python 3.12 | Django 5.2 LTS | DRF
+
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+djangorestframework-simplejwt>=5.5,<6
+django-filter>=25.1
+drf-spectacular>=0.28
+Pillow>=11.0
+django-cors-headers>=4.4
+python-dotenv>=1.0
+psycopg[binary]>=3.2          # PostgreSQL driver
+redis>=5.0                    # Cache (اختیاری - از طریق REDIS_URL فعال می‌شود)
+gunicorn>=23.0                # Production WSGI server
