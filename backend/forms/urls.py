@@ -12,5 +12,7 @@ urlpatterns = [
          name='public-register-legal'),
     path('public/forms/track/<str:tracking_code>/', views.PublicTrackingView.as_view(),
          name='public-form-track'),
+    path('public/forms/upload-file/', views.PublicFormFileUploadView.as_view(),
+         name='public-form-upload'),
     path('public/contact/', views.PublicContactView.as_view(), name='public-contact'),
 ]

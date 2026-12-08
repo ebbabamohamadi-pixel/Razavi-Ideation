@@ -16,9 +16,11 @@ class MenuItemSerializer(serializers.ModelSerializer):
                   'created_at', 'updated_at']
 
     def validate(self, data):
-        url = data.get('url', '')
-        page = data.get('page')
-        anchor = data.get('anchor', '')
+        # در به‌روزرسانی جزئی (PATCH) فیلدهای ارسال‌نشده از نمونه موجود خوانده می‌شوند
+        existing = self.instance
+        url = data.get('url', getattr(existing, 'url', '') if existing else '')
+        page = data.get('page', getattr(existing, 'page', None) if existing else None)
+        anchor = data.get('anchor', getattr(existing, 'anchor', '') if existing else '')
         if not url and not page and not anchor:
             raise serializers.ValidationError(
                 'حداقل یکی از فیلدهای url / page / anchor باید مقدار داشته باشد.')

@@ -14,10 +14,10 @@ from navigation.serializers import MenuSerializer, MenuItemSerializer
 
 
 class MenuViewSet(AuditLogMixin, viewsets.ModelViewSet):
-    """مدیریت منوها"""
+    """مدیریت منوها — فیلتر با کد: ?code=main"""
     queryset = Menu.objects.prefetch_related('items').all()
     serializer_class = MenuSerializer
-    filterset_fields = ['is_active']
+    filterset_fields = ['is_active', 'code']
     search_fields = ['name', 'code']
 
     def get_permissions(self):

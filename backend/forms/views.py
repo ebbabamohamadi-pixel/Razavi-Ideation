@@ -6,6 +6,7 @@ from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -246,3 +247,55 @@ class PublicContactView(APIView):
                      object_id=str(message.pk), object_repr=message.subject)
         return Response({'success': True, 'message': 'پیام شما ثبت شد؛ به‌زودی پاسخ داده می‌شود.'},
                         status=status.HTTP_201_CREATED)
+
+
+class PublicFormFileUploadView(APIView):
+    """
+    آپلود فایل پیوست فرم‌های عمومی (رزومه فردی / مدارک حقوقی) — بدون احراز هویت.
+    امنیت: اعتبارسنجی کامل فایل (MIME واقعی، پسوند، حجم) + محدودیت نوع سند/تصویر +
+    ذخیره به‌صورت غیرعمومی (فقط از طریق API احرازهویت‌شده قابل دریافت است) + throttle سختگیرانه.
+    خروجی: شناسه فایل برای فیلدهای resume_media / license_media فرم ثبت‌نام.
+    """
+    permission_classes = [AllowAny]
+    throttle_classes = [FormSubmitThrottle]
+    throttle_scope = 'form_submit'
+    parser_classes = [MultiPartParser, FormParser]
+
+    @extend_schema(tags=['فرم‌های عمومی'], summary='آپلود فایل پیوست فرم (رزومه/مدارک)')
+    def post(self, request):
+        uploaded = request.FILES.get('file')
+        if not uploaded:
+            return Response({'success': False, 'message': 'فایلی ارسال نشده است.'},
+                            status=status.HTTP_400_BAD_REQUEST)
+        from core.file_security import validate_uploaded_file
+        try:
+            info = validate_uploaded_file(uploaded)
+        except Exception as exc:
+            detail = getattr(exc, 'detail', None) or getattr(exc, 'messages', None) or str(exc)
+            return Response({'success': False, 'message': detail},
+                            status=status.HTTP_400_BAD_REQUEST)
+        if info['media_type'] not in ('document', 'image'):
+            return Response({'success': False,
+                             'message': 'فقط فایل سند (PDF/Office/...) یا تصویر مجاز است.'},
+                            status=status.HTTP_400_BAD_REQUEST)
+
+        from media_library.models import MediaCategory, MediaFile
+        category, _ = MediaCategory.objects.get_or_create(
+            slug='form-attachments', defaults={'name': 'پیوست‌های فرم ثبت‌نام'})
+        media = MediaFile.objects.create(
+            file=uploaded,
+            original_filename=(uploaded.name or 'file')[:255],
+            title=(uploaded.name or 'فایل پیوست فرم')[:255],
+            media_type=info['media_type'], mime_type=info['mime'], file_size=info['size'],
+            width=info.get('width'), height=info.get('height'),
+            category=category, is_public=False,
+        )
+        log_activity(request, 'media_upload', model_name='MediaFile',
+                     object_id=str(media.pk), object_repr=str(media),
+                     extra={'public_form_upload': True})
+        return Response({
+            'success': True,
+            'message': 'فایل با موفقیت بارگذاری شد.',
+            'media_id': media.pk,
+            'file_name': media.original_filename,
+        }, status=status.HTTP_201_CREATED)

@@ -139,3 +139,80 @@ class RegistrationFormTests(TestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
         resp = self.client.get('/api/v1/forms/submissions/')
         self.assertEqual(resp.status_code, 403)
+
+
+class PublicFormFileUploadTests(TestCase):
+    """آپلود عمومی پیوست فرم — امنیت، نوع مجاز و غیرعمومی بودن فایل"""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.url = '/api/v1/public/forms/upload-file/'
+
+    def _png(self):
+        import struct
+        import zlib
+        rows = b''.join(b'\x00' + bytes((8, 127, 120)) * 60 for _ in range(40))
+
+        def chunk(tag, data):
+            c = struct.pack('>I', len(data)) + tag + data
+            return c + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
+
+        ihdr = struct.pack('>IIBBBBB', 60, 40, 8, 2, 0, 0, 0)
+        return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr)
+                + chunk(b'IDAT', zlib.compress(rows)) + chunk(b'IEND', b''))
+
+    def test_upload_document_returns_media_id(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from media_library.models import MediaFile
+        png = self._png()
+        resp = self.client.post(self.url,
+                                {'file': SimpleUploadedFile('resume.png', png,
+                                                            content_type='image/png')},
+                                format='multipart')
+        self.assertEqual(resp.status_code, 201)
+        self.assertIn('media_id', resp.data)
+        media = MediaFile.objects.get(pk=resp.data['media_id'])
+        self.assertFalse(media.is_public)
+        self.assertEqual(media.category.slug, 'form-attachments')
+
+    def test_executable_rejected(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        resp = self.client.post(self.url,
+                                {'file': SimpleUploadedFile('virus.exe', b'MZ\x90\x00' + b'\x00' * 300,
+                                                            content_type='application/x-msdownload')},
+                                format='multipart')
+        self.assertEqual(resp.status_code, 400)
+
+    def test_empty_upload_rejected(self):
+        resp = self.client.post(self.url, {}, format='multipart')
+        self.assertEqual(resp.status_code, 400)
+
+
+class ExportSiteDataTests(TestCase):
+    """خروجی کامل داده‌های سایت — کلیدهای فرانت‌اند و سطح دسترسی"""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.admin = User.objects.create_superuser('admin', password='AdminPass!123')
+
+    def _auth(self):
+        token = TokenObtainPairSerializer.get_token(self.admin).access_token
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+
+    def test_export_requires_authentication(self):
+        resp = self.client.get('/api/v1/export/site/')
+        self.assertEqual(resp.status_code, 401)
+
+    def test_export_contains_frontend_keys(self):
+        from content.models import Award, FAQItem, Statistic
+        Award.objects.create(rank_title='رتبه نخست', amount_text='۱۲ میلیارد ریال')
+        FAQItem.objects.create(question='سؤال؟', answer='پاسخ.')
+        Statistic.objects.create(value='۲۴.۵', label='مجموع جوایز')
+        self._auth()
+        resp = self.client.get('/api/v1/export/site/')
+        self.assertEqual(resp.status_code, 200)
+        for key in ('settings', 'slides', 'sections', 'stats', 'prizes', 'jury',
+                    'faq', 'menus', 'pages'):
+            self.assertIn(key, resp.data)
+        self.assertEqual(len(resp.data['prizes']), 1)
+        self.assertEqual(len(resp.data['faq']), 1)

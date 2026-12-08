@@ -292,3 +292,6 @@ DEFAULT_PAGE_SIZE = 20
 
 # آدرس پایه فرانت‌اند (برای ساخت لینک ایمیل بازیابی رمز)
 FRONTEND_URL = env_str('FRONTEND_URL', 'http://localhost:8000')
+
+# مسیر پوشه فرانت‌اند — توسط / سرو می‌شود تا اپ با API هم‌مبدأ باشد
+FRONTEND_DIR = env_str('FRONTEND_DIR', str(BASE_DIR.parent / 'frontend'))
