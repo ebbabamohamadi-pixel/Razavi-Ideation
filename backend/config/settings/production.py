@@ -8,6 +8,7 @@ import sys
 
 from django.core.exceptions import ImproperlyConfigured
 
+from . import base as base_settings
 from .base import *  # noqa: F401,F403
 
 DEBUG = False
@@ -18,7 +19,8 @@ if SECRET_KEY.startswith('dev-insecure') or 'change-me' in SECRET_KEY:
         'DJANGO_SECRET_KEY باید در production مقدار امن و یکتا داشته باشد.'
     )
 
-if not _db:  # noqa: F405 — PostgreSQL در production الزامی است
+# نام‌های دارای زیرخط با import * وارد نمی‌شوند؛ از ماژول پایه ارجاع می‌دهیم.
+if not base_settings._db:
     raise ImproperlyConfigured(
         'در production استفاده از PostgreSQL الزامی است. '
         'متغیر DATABASE_URL یا POSTGRES_* را در .env تنظیم کنید.'
