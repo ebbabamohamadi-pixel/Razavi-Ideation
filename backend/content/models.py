@@ -157,6 +157,8 @@ class JuryMember(TimeStampedModel, PublishableModel, ContentViewMixin, OrderedMo
     full_name = models.CharField(_('نام کامل'), max_length=150)
     role_title = models.CharField(_('سمت / تخصص'), max_length=255,
                                   help_text=_('مثلاً: معمار، پژوهشگر و استاد دانشگاه، ایران'))
+    specialty = models.CharField(_('تخصص و حوزه فعالیت'), max_length=255, blank=True,
+                                 help_text=_('مثلاً: حفاظت از بناهای تاریخی — خط جداگانه زیر نام در فرانت‌اند'))
     bio = models.TextField(_('بیوگرافی'), blank=True)
     photo = models.ForeignKey('media_library.MediaFile', verbose_name=_('تصویر داور'),
                               on_delete=models.SET_NULL, null=True, blank=True,

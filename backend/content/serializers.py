@@ -70,8 +70,9 @@ class JuryMemberSerializer(MediaURLMixin, serializers.ModelSerializer):
 
     class Meta:
         model = JuryMember
-        fields = ['id', 'full_name', 'role_title', 'bio', 'photo', 'photo_url', 'country',
-                  'status', 'status_label', 'is_active', 'sort_order', 'created_at', 'updated_at']
+        fields = ['id', 'full_name', 'role_title', 'specialty', 'bio', 'photo', 'photo_url',
+                  'country', 'status', 'status_label', 'is_active', 'sort_order',
+                  'created_at', 'updated_at']
 
     def get_photo_url(self, obj):
         return self.media_url(obj, 'photo')

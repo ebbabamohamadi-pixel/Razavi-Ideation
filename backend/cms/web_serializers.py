@@ -59,6 +59,13 @@ def section_payload(section, request=None):
                                 for i in items]
         else:
             payload['items'] = content.get('items', [])
+    elif stype == 'documents':
+        # اسناد و نقشه‌ها — لینک مستقیم یا فایل پیوست از کتابخانه رسانه
+        payload['docs'] = [
+            {'id': i.pk, 'title': i.title,
+             'link': i.link_url or _media_url(request, i.attachment) or ''}
+            for i in items
+        ] if items else content.get('docs', [])
     elif stype == 'prizes':
         payload['data'] = _module_items('awards')
     elif stype == 'jury':

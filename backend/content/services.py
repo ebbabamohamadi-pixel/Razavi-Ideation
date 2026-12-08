@@ -25,7 +25,8 @@ def module_items_for_frontend(module):
 
     if module == 'jury':
         return [{
-            'id': j.pk, 'name': j.full_name, 'role': j.role_title, 'bio': j.bio,
+            'id': j.pk, 'name': j.full_name, 'role': j.role_title,
+            'specialty': j.specialty, 'bio': j.bio,
             'photo': _photo_url(j.photo),
             'active': j.is_active, 'order': j.sort_order,
         } for j in JuryMember.objects.filter(is_active=True, status='published').order_by('sort_order')]

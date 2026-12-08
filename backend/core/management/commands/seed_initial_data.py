@@ -160,47 +160,96 @@ class Command(BaseCommand):
             dict(slug='why-minab', title='میناب؛ چرا؟', section_type='text-blocks',
                  blocks=[
                      ('میناب؛ علیه فراموشی',
-                      'فاجعه در لحظه‌ای رخ می‌دهد؛ اما در همان لحظه تمام نمی‌شود. فاجعه در زندگی کسانی که با پیامدهای آن درگیر می‌شوند، ادامه می‌یابد...'),
+                      'فاجعه در لحظه‌ای رخ می‌دهد؛ اما در همان لحظه تمام نمی‌شود. فاجعه در زندگی کسانی که با پیامدهای آن درگیر می‌شوند، ادامه می‌یابد.'),
                      ('نهم اسفند؛ فاجعه',
-                      'میناب، شهری در جنوب ایران، صبح روز نهم اسفندماه ۱۴۰۴ مثل هر روز دیگر، فرزندانش را به مدرسه فرستاد...'),
+                      'میناب، شهری در جنوب ایران، صبح روز نهم اسفندماه ۱۴۰۴ مثل هر روز دیگر، فرزندانش را به مدرسه فرستاد.'),
                      ('میناب؛ روایتِ دگرگونی مکان',
-                      'برخی مکان‌ها با آنچه در آنها ساخته شده است، تعریف می‌شوند؛ برخی دیگر با آنچه بر سر آنها گذشته است...'),
+                      'برخی مکان‌ها با آنچه در آنها ساخته شده است، تعریف می‌شوند؛ برخی دیگر با آنچه بر سر آنها گذشته است.'),
                  ]),
             dict(slug='theme', title='فصل اول: هدف و مضمون مسابقه', section_type='content-list',
                  settings={'heading': 'معماری؛ فراتر از تسلی برای صلح و زندگی'},
                  items=[
-                     ('یادبود', 'پاسداشت حقیقتِ آنچه رخ داده و حفظ یاد شهدا.'),
-                     ('تسلی', 'فراهم آوردن فضایی برای حضور، سوگواری و درنگ.'),
-                     ('همدلی', 'تقویت پیوندهای انسانی و تبدیل رنج فردی به تجربه مشترک.'),
-                     ('صلح و زندگی', 'گشودن افقی رو به آینده و مسئولیت اخلاقی.'),
+                     ('یادبود', 'پاسداشت حقیقتِ آنچه رخ داده و حفظ یاد شهدا برای نسل‌های آینده.'),
+                     ('تسلی', 'فراهم آوردن فضایی برای حضور، سوگواری، درنگ و کاستن از رنج بازماندگان.'),
+                     ('همدلی', 'تقویت پیوندهای انسانی و تبدیل رنج فردی به تجربه‌ای مشترک از همدردی.'),
+                     ('صلح و زندگی', 'گشودن افقی رو به آینده؛ گذار از سوگ به مسئولیت اخلاقی.'),
+                 ]),
+            dict(slug='program', title='برنامۀ طراحی', section_type='content-list',
+                 settings={'heading': 'اجزای اصلی برنامۀ طراحی'},
+                 items=[
+                     ('هستۀ مرکزی منظر', 'محدودۀ خاک‌سپاری و مزار شهدا.'),
+                     ('فضای باز و مشترک', 'برای برگزاری مراسم و تجمعات مردم.'),
+                     ('فضای ورودی و لبه', 'پیوند با شهر و بافت مسکونی.'),
+                     ('مسیرهای حرکتی', 'دسترسی پیاده مطلوب.'),
+                     ('فضاهای مکث و تأمل', 'برای کاهش رنج و آرامش‌بخشی.'),
+                     ('بنای فرهنگی', 'حداکثر ۲۰۰ مترمربع.'),
+                     ('فضای خدمات', 'حداکثر ۱۰۰ مترمربع.'),
+                     ('یادمان', 'طراحی یادمان قابل ساخت.'),
                  ]),
             dict(slug='calendar', title='تقویم مسابقه', section_type='timeline',
                  items=[
                      ('۲ شهریور ۱۴۰۵', 'انتشار فراخوان'),
                      ('۵ آبان ۱۴۰۵', 'مهلت ثبت‌نام در مسابقه'),
+                     ('۷ آبان ۱۴۰۵', 'پایان مهلت طرح پرسش‌ها'),
+                     ('۲۱ آبان ۱۴۰۵', 'آغاز ارسال آثار'),
                      ('۲۶ آبان ۱۴۰۵', 'پایان مهلت ارسال آثار'),
                      ('۱۴ آذر ۱۴۰۵', 'اعلام نتایج داوری'),
+                 ]),
+            dict(slug='documents', title='نقشه‌ها و اسناد راهنما', section_type='documents',
+                 items=[
+                     ('کتابچه راهنما', '#'),
+                     ('نقشه‌های فنی و فرم‌ها', '#'),
+                     ('نقشه‌ها و مدارک راهنما', '#'),
+                     ('عکس و فیلم از سایت', '#'),
+                     ('عکس و فیلم از میناب', '#'),
+                     ('اسناد تکمیلی', '#'),
+                 ]),
+            dict(slug='eligibility', title='شرکت‌کنندگان مجاز', section_type='text-blocks',
+                 blocks=[
+                     ('چه کسانی می‌توانند شرکت کنند؟',
+                      'دانش‌آموختگان مقطع کارشناسی و بالاتر رشته‌های معماری، شهرسازی و گرایش‌های مرتبط، '
+                      'دفاتر حرفه‌ای و شرکت‌های مهندسان مشاور. شرکت به‌صورت فردی یا گروهی امکان‌پذیر است. '
+                      'دانشجویان و هنرمندان سایر رشته‌ها می‌توانند در قالب گروه‌های میان‌رشته‌ای شرکت کنند.'),
                  ]),
             dict(slug='prizes', title='جوایز مسابقه', section_type='prizes'),
             dict(slug='jury', title='هیئت داوران', section_type='jury'),
             dict(slug='faq', title='پرسش‌های متداول', section_type='faq'),
         ]
+        # سکشن‌های جدید در صفحات موجود به انتها اضافه می‌شوند تا ترتیب فعلی خراب نشود
+        existing_max = max([s.sort_order for s in page.sections.all()] or [0])
         for idx, data in enumerate(sections_data, start=1):
             section, s_created = Section.objects.get_or_create(
                 page=page, slug=data['slug'],
                 defaults=dict(title=data['title'], section_type=data['section_type'],
                               settings=data.get('settings', {}),
                               content=data.get('content', {}),
-                              sort_order=idx, is_active=True))
-            if s_created:
-                for item_idx, (title, desc) in enumerate(data.get('blocks') or data.get('items') or [], start=1):
-                    is_timeline = data['section_type'] == 'timeline'
+                              sort_order=idx if existing_max == 0 else existing_max + idx,
+                              is_active=True))
+            is_documents = data['section_type'] == 'documents'
+            is_timeline = data['section_type'] == 'timeline'
+            raw_items = (data.get('blocks') or data.get('items') or [])
+            for item_idx, (title, desc) in enumerate(raw_items, start=1):
+                if not SectionItem.objects.filter(section=section, title=title).exists():
                     SectionItem.objects.create(
                         section=section,
-                        title=title if not is_timeline else title,
-                        body_text='' if is_timeline else desc,
+                        title=title,
+                        link_url=desc if is_documents else '',
+                        body_text='' if (is_timeline or is_documents) else desc,
                         description=desc if is_timeline else '',
                         sort_order=item_idx, is_active=True)
+        # اعمال ترتیب مرجع روی سکشن‌های مرجع (سکشن‌های سفارشی اضافی در انتها حفظ می‌شوند)
+        reference_order = {d['slug']: i for i, d in enumerate(sections_data, start=1)}
+        offset = len(sections_data)
+        extras = [s for s in page.sections.all() if s.slug not in reference_order]
+        for section in page.sections.all():
+            new_order = reference_order.get(section.slug)
+            if new_order and section.sort_order != new_order:
+                section.sort_order = new_order
+                section.save(update_fields=['sort_order'])
+        for j, section in enumerate(extras, start=1):
+            if section.sort_order <= offset:
+                section.sort_order = offset + j
+                section.save(update_fields=['sort_order'])
         self.stdout.write(f'  + صفحه اصلی و {len(sections_data)} سکشن')
         return page
 
@@ -223,28 +272,72 @@ class Command(BaseCommand):
         self.stdout.write(f'  + {len(awards)} جایزه')
 
         jury = [
-            ('مهدی حجت', 'معمار، پژوهشگر و استاد دانشگاه، ایران', 'سابقه ریاست سازمان میراث فرهنگی کشور.'),
-            ('نادر تهرانی', 'معمار، طراح و مدرس، ایرانی-آمریکایی', 'فارغ‌التحصیل Harvard و بنیان‌گذار دفتر NADAAA.'),
-            ('سید محمد بهشتی شیرازی', 'معمار، پژوهشگر و مدیر فرهنگی، ایران', 'عضو پیوسته فرهنگستان هنر.'),
-            ('فرانسواز نِ تِپِه', 'معمار، فرانسه', 'بنیان‌گذار دفتر Beckmann-N’Thépé.'),
-            ('احمد نادعلیان', 'هنرمند و پژوهشگر هنرهای محیطی، ایران', 'دارای دکترای فلسفه هنر.'),
-            ('میشل روخکیند', 'معمار، مکزیک', 'بنیان‌گذار دفتر Rojkind Arquitectos.'),
+            ('مهدی حجت', 'معمار، پژوهشگر و استاد دانشگاه، ایران',
+             'حفاظت از بناهای تاریخی',
+             'دارای کارشناسی ارشد معماری از دانشگاه تهران و دکترای حفاظت از بناهای تاریخی از دانشگاه یورک انگلستان. سابقه ریاست سازمان میراث فرهنگی کشور.'),
+            ('نادر تهرانی', 'معمار، طراح و مدرس، ایرانی-آمریکایی',
+             'طراحی و فناوری ساخت',
+             'فارغ‌التحصیل Harvard Graduate School of Design و بنیان‌گذار دفتر NADAAA. سابقه ریاست گروه معماری MIT.'),
+            ('سید محمد بهشتی شیرازی', 'معمار، پژوهشگر و مدیر فرهنگی، ایران',
+             'میراث فرهنگی و باغ ایرانی',
+             'عضو پیوسته فرهنگستان هنر و سابقه ریاست پژوهشگاه میراث فرهنگی و گردشگری.'),
+            ('فرانسواز نِ تِپِه', 'معمار، فرانسه',
+             'معماری زمینه‌گرا',
+             'بنیان‌گذار دفتر Beckmann-N’Thépé. برنده جایزه Femme Architecte در سال ۲۰۲۳.'),
+            ('احمد نادعلیان', 'هنرمند و پژوهشگر هنرهای محیطی، ایران',
+             'هنر محیطی و تعاملی',
+             'دارای دکترای فلسفه هنر. از چهره‌های شناخته‌شده هنر محیطی ایران در عرصه بین‌المللی.'),
+            ('میشل روخکیند', 'معمار، مکزیک',
+             'نوآوری در طراحی',
+             'بنیان‌گذار دفتر Rojkind Arquitectos. متمرکز بر نوآوری در طراحی و فناوری ساخت.'),
+            ('شیوا آراسته', 'معمار و شهرساز، ایران',
+             'هویت‌بخشی به معماری مسکن',
+             'بنیان‌گذار دفتر پلسار پارت. متمرکز بر زبان الگوی خانه ایرانی و حفاظت از بافت‌های تاریخی.'),
+            ('علی سوداگران', 'معمار، ایران',
+             'معماری تاریخی و فرهنگی',
+             'بنیان‌گذار دفتر معماری استاک. متمرکز بر حفاظت و احیای بافت‌های تاریخی.'),
+            ('محمدرضا نیک‌بخت', 'معمار و مرمتگر، ایران',
+             'مرمت و احیای بناهای تاریخی',
+             'بنیان‌گذار مهندسان مشاور زندیگان. طراح و ناظر بیش از ۲۰۰ پروژه و مرمت بناهای تاریخی متعدد.'),
         ]
-        for idx, (name, role, bio) in enumerate(jury, start=1):
-            JuryMember.objects.get_or_create(
+        for idx, (name, role, specialty, bio) in enumerate(jury, start=1):
+            member, created = JuryMember.objects.get_or_create(
                 full_name=name,
-                defaults=dict(role_title=role, bio=bio, sort_order=idx, status='published'))
+                defaults=dict(role_title=role, specialty=specialty, bio=bio,
+                              sort_order=idx, status='published'))
+            # Top-up: اگر عضو موجود تخصص خالی دارد، از محتوای مرجع پر می‌شود
+            if not created and not member.specialty:
+                member.specialty = specialty
+                member.save(update_fields=['specialty'])
         self.stdout.write(f'  + {len(jury)} عضو هیئت داوران')
 
         faqs = [
             ('هدف از برگزاری مسابقه چیست؟',
-             'هدف مسابقه، ارائه طرحی برای سامان‌دهی و ارتقای کیفیت فضایی و منظر قسمتی از آرامستان اصلی میناب است.'),
+             'ارائه طرحی برای سامان‌دهی و ارتقای کیفیت فضایی و منظر قسمتی از آرامستان اصلی میناب.'),
+            ('زمین مسابقه در کجا قرار دارد؟',
+             'بخشی از آرامستان اصلی شهر میناب، بهشت زهرا (س).'),
+            ('چه کسانی می‌توانند در مسابقه شرکت کنند؟',
+             'دانش‌آموختگان کارشناسی و بالاتر رشته‌های معماری، شهرسازی و گرایش‌های مرتبط، دفاتر حرفه‌ای و شرکت‌های مهندسان مشاور.'),
+            ('آیا دانشجویان رشته‌های غیرمعماری می‌توانند شرکت کنند؟',
+             'بله، در قالب گروه‌های میان‌رشته‌ای به شرطی که نماینده رسمی گروه دانش‌آموخته معماری یا شهرسازی باشد.'),
             ('آیا هزینه‌ای برای ثبت‌نام دریافت می‌شود؟',
              'خیر. ثبت‌نام و شرکت در مسابقه کاملاً رایگان است.'),
+            ('آیا امکان ارائه چند طرح وجود دارد؟',
+             'خیر. هر شرکت‌کننده یا گروه تنها مجاز به ارائه یک طرح است.'),
             ('آیا امکان تغییر در مزارها وجود دارد؟',
              'تغییر و دخل و تصرف در موقعیت قبور مجاز نیست، اما تغییر راه‌ها و مسیرها بلامانع است.'),
+            ('مدارک موردنیاز برای ارائه طرح چیست؟',
+             'فهرست کامل مدارک در بند ۱۷ کتابچه راهنمای مسابقه اعلام شده است.'),
             ('زبان آثار ارسالی چگونه باید باشد؟',
-             'تمامی مدارک باید به‌صورت دوزبانه فارسی/انگلیسی یا فقط به زبان انگلیسی ارائه شوند.'),
+             'دوزبانه فارسی/انگلیسی یا فقط به زبان انگلیسی.'),
+            ('نحوه ارسال آثار چگونه است؟',
+             'فقط به صورت الکترونیکی از طریق داشبورد اختصاصی در پایگاه رسمی مسابقه.'),
+            ('معیارهای انتخاب طرح‌ها چیست؟',
+             'معیارهای ارزیابی در بند ۱۰ کتابچه راهنمای مسابقه ذکر شده است.'),
+            ('نتایج مسابقه چگونه اعلام خواهد شد؟',
+             'از طریق پایگاه رسمی مسابقه و پایگاه‌های خبری مربوطه.'),
+            ('چگونه می‌توان پرسش‌های خود را مطرح کرد؟',
+             'از طریق پست الکترونیکی به نشانی contact@minabmemorial.ir'),
         ]
         for idx, (q, a) in enumerate(faqs, start=1):
             FAQItem.objects.get_or_create(
@@ -270,15 +363,24 @@ class Command(BaseCommand):
             ('hero', 'خانه', '🏠'),
             ('why-minab', 'چرا میناب؟', '📖'),
             ('theme', 'مضمون مسابقه', '🎯'),
+            ('program', 'برنامه طراحی', '📐'),
             ('calendar', 'تقویم مسابقه', '📅'),
             ('prizes', 'جوایز', '🏆'),
+            ('documents', 'اسناد راهنما', '📄'),
             ('jury', 'هیئت داوران', '👥'),
+            ('eligibility', 'شرکت‌کنندگان', '👤'),
             ('faq', 'پرسش‌های متداول', '❓'),
         ]
         for idx, (anchor, label, icon) in enumerate(items, start=1):
             MenuItem.objects.get_or_create(
                 menu=menu, anchor=anchor,
                 defaults=dict(title=label, icon=icon, sort_order=idx, is_active=True))
+        # Top-up ترتیب: آیتم‌های موجود بدون حذف، مطابق ترتیب مرجع مرتب می‌شوند
+        for idx, (anchor, label, icon) in enumerate(items, start=1):
+            mi = MenuItem.objects.filter(menu=menu, anchor=anchor).first()
+            if mi and (mi.sort_order != idx or mi.title != label or mi.icon != icon):
+                mi.sort_order, mi.title, mi.icon = idx, label, icon
+                mi.save(update_fields=['sort_order', 'title', 'icon'])
         self.stdout.write(f'  + منوی اصلی ({len(items)} آیتم)')
 
     def _seed_forms(self):

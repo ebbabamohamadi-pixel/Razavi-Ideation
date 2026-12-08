@@ -12,6 +12,7 @@ class SectionType(models.TextChoices):
     TEXT_BLOCKS = 'text-blocks', 'متن‌های چندگانه'
     CONTENT_LIST = 'content-list', 'لیست محتوا'
     TIMELINE = 'timeline', 'جدول زمانی'
+    DOCUMENTS = 'documents', 'اسناد و نقشه‌ها (فایل)'
     PRIZES = 'prizes', 'جوایز'
     JURY = 'jury', 'هیئت داوران'
     FAQ = 'faq', 'پرسش‌های متداول'

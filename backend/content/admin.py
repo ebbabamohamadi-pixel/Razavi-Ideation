@@ -37,9 +37,29 @@ class AwardAdmin(admin.ModelAdmin):
 
 @admin.register(JuryMember)
 class JuryMemberAdmin(admin.ModelAdmin):
-    list_display = ['full_name', 'role_title', 'country', 'is_active', 'sort_order']
-    list_filter = ['is_active']
-    search_fields = ['full_name', 'role_title', 'bio']
+    list_display = ['photo_thumbnail', 'full_name', 'specialty', 'role_title',
+                    'country', 'status', 'is_active', 'sort_order']
+    list_filter = ['status', 'is_active', 'country']
+    search_fields = ['full_name', 'role_title', 'specialty', 'bio']
+    fieldsets = (
+        ('اطلاعات داور', {'fields': ('full_name', 'role_title', 'specialty', 'bio', 'country')}),
+        ('تصویر داور', {'fields': ('photo',),
+                        'description': 'تصویر از کتابخانه رسانه انتخاب می‌شود (بارگذاری از بخش «فایل‌های رسانه‌ای»).'}),
+        ('انتشار و ترتیب', {'fields': ('status', 'is_active', 'sort_order')}),
+    )
+    list_editable = ['is_active', 'sort_order']
+
+    @admin.display(description='تصویر')
+    def photo_thumbnail(self, obj):
+        from django.utils.html import format_html
+        url = None
+        try:
+            url = obj.photo.file.url if obj.photo and obj.photo.file else None
+        except (ValueError, AttributeError):
+            url = None
+        if url:
+            return format_html('<img src="{}" style="width:44px;height:44px;border-radius:50%;object-fit:cover" />', url)
+        return '—'
 
 
 @admin.register(FAQItem)
