@@ -53,3 +53,8 @@ htmlcov/
 # ---------- Distribution archives ----------
 *.zip
 *.tar.gz
+
+# ---------- Deployment backups (local server only) ----------
+deploy/backups/
+*.sql
+*.sql.gz

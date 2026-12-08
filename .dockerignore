@@ -1,0 +1,35 @@
+# ============================================================
+#  Razavi Ideation — .dockerignore (context بیلد: ./backend)
+#  کاهش حجم بیلد و جلوگیری از ورود فایل‌های حساس به ایمیج
+# ============================================================
+
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+.venv
+venv
+
+# Django local
+db.sqlite3
+db.sqlite3-journal
+staticfiles
+media
+.env
+.env.*
+!.env.example
+*.log
+
+# Docs / deploy (جزو ایمیج بک‌اند نیستند)
+docs
+examples
+
+# Backups
+backups
+*.sql
+*.sql.gz
+*.tar.gz
